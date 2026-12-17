@@ -11,6 +11,7 @@ const { FEED_URL, MAC_CHANNEL_URL, newerVersion } = require('./update-policy.cjs
 const { subscribeToReleases } = require('./release-events.cjs');
 const { Reminders, majorReminderBounds, reminderBounds, updateNotice } = require('./reminders.cjs');
 const { themeAssets, validPaint } = require('./theme-catalog.cjs');
+const { monitorWorkspace } = require('./workspace-recovery.cjs');
 const windows = process.platform === 'win32';
 const mac = process.platform === 'darwin';
 const supportsReminders = windows || mac;
@@ -493,8 +494,12 @@ function createWindow(initialUrl) {
   const window = mainWindow;
   const contents = window.webContents;
   let workspaceBounds;
-  let finishInitialLayout;
-  const initialLayout = new Promise(resolve => { finishInitialLayout = resolve; });
+  const target = new URL(allowedUrl(initialUrl, origin) ? initialUrl : '/home', origin);
+  if (!initialUrl && !app.isPackaged && process.env.XM_DESKTOP_LOGIN_PREVIEW === '1') target.pathname = '/login';
+  const recovery = monitorWorkspace(window, {
+    origin, initialUrl: target.href, stopping: () => quitting,
+    ask: options => dialog.showMessageBox(window, options),
+  });
   contents.on('will-prevent-unload',()=>{
     if ((replacementJob || mac) && updater.state.status === 'installing') {
       replacementJob?.cancel(); replacementJob=null; quitting=false;
@@ -533,33 +538,15 @@ function createWindow(initialUrl) {
     }
     return desktopWorkspaceAssets();
   });
+  contents.ipc.on('xm:desktop:visible', event => {
+    if (trustedSender(event)) recovery.reveal();
+  });
   contents.ipc.on('xm:desktop:layout-ready', event => {
-    if (trustedSender(event)) finishInitialLayout();
+    if (trustedSender(event)) recovery.ready();
   });
   contents.on('preload-error', (_event, _path, error) => {
     console.error('Could not load desktop preload:', error);
-    finishInitialLayout();
-  });
-  let loadErrorOpen = false;
-  contents.on('did-fail-load', async (_event, code, _description, url, isMainFrame) => {
-    if (!isMainFrame || code === -3 || !mainWindow || mainWindow.isDestroyed()) return;
-    if (loadErrorOpen) return;
-    loadErrorOpen = true;
-    mainWindow.show();
-    const { response } = await dialog.showMessageBox(mainWindow, {
-      type: 'warning', title: '暂时无法连接',
-      message: '暂时无法连接公司网站', detail: '请检查网络连接后重试。',
-      buttons: ['重试', '关闭 App'], defaultId: 0, cancelId: 1,
-    });
-    loadErrorOpen = false;
-    if (!mainWindow || mainWindow.isDestroyed()) return;
-    if (response === 0) mainWindow.loadURL(allowedUrl(url, origin) ? url : target.href).catch(() => {});
-    else if (supportsReminders) mainWindow.hide();
-    else mainWindow.close();
-  });
-  window.once('ready-to-show', async () => {
-    await initialLayout;
-    if (!window.isDestroyed()) window.show();
+    recovery.reveal();
   });
   mainWindow.on('close', event => {
     if (!supportsReminders || quitting) return;
@@ -567,8 +554,6 @@ function createWindow(initialUrl) {
     mainWindow.hide();
   });
   mainWindow.on('closed', () => { mainWindow = null; });
-  const target = new URL(allowedUrl(initialUrl, origin) ? initialUrl : '/home', origin);
-  if (!initialUrl && !app.isPackaged && process.env.XM_DESKTOP_LOGIN_PREVIEW === '1') target.pathname = '/login';
   mainWindow.loadURL(target.href).catch(() => {});
 }
 

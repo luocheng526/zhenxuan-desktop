@@ -27,9 +27,21 @@ contextBridge.exposeInMainWorld('XmDesktop', Object.freeze({
 if (process.isMainFrame && location.origin === environment.origin) {
   // Mask each new document before it can paint in an already visible window.
   const mask = webFrame.insertCSS(':root { opacity: 0 !important; }', { cssOrigin: 'user' });
+  // Deferred scripts can keep DOMContentLoaded pending even after the shell
+  // has painted. Reveal it without cancelling the request or losing edits.
+  let masked = true;
+  function reveal() {
+    if (!masked) return;
+    webFrame.removeInsertedCSS(mask);
+    masked = false;
+  }
+  const fallback = setTimeout(() => {
+    reveal();
+    ipcRenderer.send('xm:desktop:visible');
+  }, 4000);
   window.addEventListener('DOMContentLoaded', async () => {
-    document.documentElement.classList.add('xm-native');
     try {
+      document.documentElement.classList.add('xm-native');
       const page = document.getElementById('login-form') ? 'login' :
         document.querySelector('.xm-shell') ? 'workspace' : null;
       const { css, script } = await ipcRenderer.invoke('xm:desktop:prepare-layout', page);
@@ -38,7 +50,8 @@ if (process.isMainFrame && location.origin === environment.origin) {
     } catch (error) {
       console.error('Could not apply desktop layout:', error);
     } finally {
-      webFrame.removeInsertedCSS(mask);
+      clearTimeout(fallback);
+      reveal();
       ipcRenderer.send('xm:desktop:layout-ready');
     }
   }, { once: true });
