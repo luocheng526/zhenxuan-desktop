@@ -1,0 +1,59 @@
+{
+  "order": 4,
+  "id": "noir",
+  "name": "曜石黑金",
+  "studio": "NOIR  ·  黑金典藏",
+  "description": "哑光黑卡衬托香槟金双环、切面宝石与金冠。指针划过，卡面浮现金箔反光，折线入场后保持静止。",
+  "signature": "金丝纹理 · 浮雕徽记 · 流光",
+  "swatches": [
+    "#111114",
+    "#363333",
+    "#d9af78",
+    "#ffe7bc"
+  ],
+  "defaults": {
+    "radius": 14,
+    "blur": 8,
+    "opacity": 42,
+    "scheme": "dark"
+  },
+  "light": {
+    "bg": "#f3eee6",
+    "card": "#fffcf6",
+    "top": "#fcf7ed",
+    "ink": "#241e19",
+    "muted": "#6d5e50",
+    "line": "#d9cbb5",
+    "accent": "#81501a",
+    "chart": "#666075",
+    "rail": "#121214",
+    "railLine": "#3a3430",
+    "railInk": "#ffe8bd",
+    "railMuted": "#c4b498",
+    "railHover": "#322d26",
+    "railSelected": "#eec992",
+    "railAccent": "#261908"
+  },
+  "dark": {
+    "bg": "#101013",
+    "card": "#1e1e22",
+    "top": "#19191c",
+    "ink": "#f9f3eb",
+    "muted": "#c2b9ad",
+    "line": "#414043",
+    "accent": "#f5cd94",
+    "chart": "#aea5bc",
+    "rail": "#121214",
+    "railLine": "#3a3430",
+    "railInk": "#ffe8bd",
+    "railMuted": "#c4b498",
+    "railHover": "#322d26",
+    "railSelected": "#eec992",
+    "railAccent": "#261908"
+  },
+  "icons": {
+    "/home": "M3 10 12 3l9 7v10H3z M9 20v-6h6v6 M10 9h4",
+    "/work": "M4 7h16v13H4z M9 7V4h6v3 M4 11l8 3 8-3 M12 13v3",
+    "/bound": "M2 9l5-5h10l5 5-10 12z M2 9h20M8 9l4 12 4-12-4-5z"
+  }
+}

@@ -1,0 +1,342 @@
+/* Desktop window chrome uses the same opaque surfaces as the website. */
+html.xm-native {
+  --xd-surface: var(--xm-card, #ffffff);
+  --xd-hover: var(--xm-hover, var(--xm-primary-soft, #eaf3ff));
+  --xd-line: var(--xm-line, #e5eaf2);
+  --xd-ink: var(--xm-ink, #1f2937);
+  --xd-muted: var(--xm-muted, #6b7280);
+  --xd-focus: var(--xm-primary, #1677ff);
+  --xd-sidebar-w: 72px;
+  --xd-sidebar-expanded-w: 240px;
+}
+
+html.xm-native:has(.xm-shell), html.xm-native body:has(.xm-shell) { background: var(--xm-bg, #f5f7fb); }
+
+html.xm-native body:has(.xm-shell) {
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 100dvh !important;
+  overflow: hidden;
+}
+
+html.xm-native .xm-shell,
+html.xm-native:has(#xm-content) .xm-shell {
+  position: relative;
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  min-height: 0 !important;
+  background: var(--xm-bg) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+html.xm-native .xm-main {
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - var(--xd-sidebar-w)) !important;
+  margin-inline-start: var(--xd-sidebar-w);
+  max-width: none !important;
+  height: 100% !important;
+  padding: 0 !important;
+  background: var(--xm-bg);
+}
+
+html.xm-native .xm-topbar {
+  height: 51px;
+  min-height: 51px;
+  flex: 0 0 51px;
+  margin: 0;
+  padding: 7px 9px 7px 20px;
+  background: var(--xm-top, var(--xd-surface));
+  border-bottom: 1px solid var(--xd-line);
+  gap: 10px;
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+html.xm-native .xm-topbar :is(button, a, input, select, textarea, .xm-tab),
+html.xm-native:not(.xd-mac) .xd-sidebar .xm-brand .xm-logo {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+/* The tab container fills the toolbar. The tabs themselves receive clicks. */
+html.xm-native .xm-topbar .xm-tabs {
+  align-self: stretch;
+  -webkit-app-region: drag;
+  app-region: drag;
+  user-select: none;
+}
+
+html.xm-native .xm-tabs { display: flex !important; font-size: 12px; gap: 5px; }
+html.xm-native .xm-tab { min-height: 28px; font-size: 12px; padding: 4px 11px; }
+html.xm-native .xm-user { gap: 10px; margin-left: auto; flex-shrink: 0; }
+html.xm-native .xm-user :is(.xg-install-entry, .xm-styles, .xm-date) { display: none !important; }
+html.xm-native :is(#xm-refresh, #me-hard-reload) { display: none !important; }
+html.xm-native .xm-username { font-size: 12px; }
+html.xm-native .xm-notice-bar { padding-inline: 18px; }
+
+html.xm-native .xm-workspace {
+  padding: 0 18px 10px !important;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+}
+
+html.xm-native :is(.xg-dock, .xg-heading, .xm-phone-menu, .xm-phone-mask, .xg-login-install, [data-login-theme]) { display: none !important; }
+
+html.xm-native .xd-sidebar {
+  --xd-sidebar: #151d32;
+  --xd-line: #32405a;
+  --xd-ink: #edf2ff;
+  --xd-muted: #d3dced;
+  --xd-focus: #fff;
+  --xd-hover: #25314b;
+  --xd-selected: #294782;
+  --xd-sidebar-reveal: 0;
+  --xd-sidebar-inset: 10px;
+  --xd-sidebar-icon-size: 24px;
+  --xd-sidebar-item-indent: calc((var(--xd-sidebar-w) - var(--xd-sidebar-icon-size)) / 2 - var(--xd-sidebar-inset));
+  position: absolute !important;
+  inset: 0 auto 0 0 !important;
+  z-index: 1200;
+  box-sizing: border-box;
+  width: calc(var(--xd-sidebar-w) + (var(--xd-sidebar-expanded-w) - var(--xd-sidebar-w)) * var(--xd-sidebar-reveal)) !important;
+  max-width: none;
+  height: auto !important;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0;
+  border-inline-end: 1px solid var(--xd-line);
+  border-radius: 0;
+  background: var(--xd-sidebar);
+  box-shadow: 8px 0 24px rgb(15 23 42 / calc(.12 * var(--xd-sidebar-reveal)));
+  color: var(--xd-ink);
+  transform: none;
+  visibility: visible;
+  transition: width 230ms ease-out, box-shadow 230ms ease-out;
+}
+
+html.xm-native .xd-sidebar:is(.xd-submenu-open, :has(:focus-visible)) { --xd-sidebar-reveal: 1; }
+@media (hover: hover) {
+  html.xm-native .xd-sidebar:hover { --xd-sidebar-reveal: 1; }
+}
+
+html.xm-native .xd-sidebar .xm-brand {
+  box-sizing: border-box;
+  flex: 0 0 56px;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 calc((var(--xd-sidebar-w) - 29px) / 2);
+  border-bottom: 1px solid var(--xd-line);
+  background: transparent;
+}
+html.xm-native:not(.xd-mac) .xd-sidebar .xm-brand {
+  -webkit-app-region: drag;
+  app-region: drag;
+  user-select: none;
+}
+html.xm-native .xd-sidebar .xm-logo {
+  justify-content: flex-start;
+  gap: 10px;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+html.xm-native .xd-sidebar .xd-company-logo {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  object-fit: contain;
+}
+html.xm-native .xd-sidebar .xm-collapse { display: none !important; }
+html.xm-native .xd-sidebar .xm-menu {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  gap: 4px;
+  padding: 12px var(--xd-sidebar-inset);
+  overflow: hidden auto;
+}
+html.xm-native .xd-sidebar :is(.xm-menu, .xm-submenu) { scrollbar-width: none !important; }
+html.xm-native .xd-sidebar .xm-menu-main { flex: 1 1 auto; }
+html.xm-native .xd-sidebar .xm-menu-foot {
+  flex: 0 1 auto;
+  max-height: 48%;
+  border-top: 1px solid var(--xd-line);
+}
+html.xm-native .xd-sidebar .xm-menu-item {
+  box-sizing: border-box;
+  min-height: 36px;
+  flex-shrink: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0 8px 0 var(--xd-sidebar-item-indent);
+  gap: 10px;
+  border-radius: 8px;
+  color: var(--xd-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+html.xm-native .xd-sidebar :is(.xm-menu-group, .xm-version) { flex-shrink: 0; }
+html.xm-native .xd-sidebar .xm-submenu { display: none !important; }
+html.xm-native .xd-sidebar .xm-submenu:popover-open {
+  display: flex !important;
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: min(224px, calc(100vw - var(--xd-sidebar-expanded-w) - 8px));
+  max-height: calc(100dvh - 16px);
+  margin: 0;
+  padding: 6px;
+  gap: 2px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--xd-line);
+  border-radius: 10px;
+  background: var(--xd-sidebar);
+  box-shadow: 0 8px 26px #0f172a26;
+}
+html.xm-native .xd-sidebar .xm-submenu .xm-menu-item {
+  min-height: 35px;
+  padding-inline: 9px;
+}
+html.xm-native .xd-sidebar .xm-ico {
+  display: inline-flex;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+}
+html.xm-native .xd-sidebar .xm-menu-item:not(.xm-menu-child) > .xm-ico {
+  width: var(--xd-sidebar-icon-size);
+  height: var(--xd-sidebar-icon-size);
+  flex-basis: var(--xd-sidebar-icon-size);
+  opacity: 1;
+}
+html.xm-native .xd-sidebar .xm-menu-item:not(.xm-menu-child) > .xm-ico svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 2;
+}
+html.xm-native .xd-sidebar .xm-menu-item:hover { background: var(--xd-hover); color: var(--xd-ink); }
+html.xm-native .xd-sidebar .xm-menu-parent[aria-expanded="true"] { background: var(--xd-hover); color: var(--xd-ink); }
+html.xm-native .xd-sidebar .xm-menu .xm-menu-item:is(.is-active, [aria-current="page"], .xm-menu-group.is-current > .xm-menu-parent) {
+  background: var(--xd-selected);
+  color: var(--xd-focus);
+  box-shadow: inset 0 0 0 1px rgb(158 191 255 / .24);
+  font-weight: 650;
+}
+html.xm-native .xd-sidebar .xm-menu-item:is(.is-active, [aria-current="page"])::before { content: none; }
+html.xm-native .xd-sidebar.xm-menu-highlight-ready .xm-menu-highlight { display: none; }
+html.xm-native .xd-sidebar :is(.xm-logo, .xm-menu-item):focus-visible {
+  border-radius: 8px;
+  outline: 2px solid var(--xd-focus);
+  outline-offset: -2px;
+}
+html.xm-native .xd-sidebar :is(.xd-brand-name, .xm-menu-item > span, .xm-caret, .xm-version) {
+  opacity: var(--xd-sidebar-reveal);
+  transition: opacity 120ms ease-out;
+  transition-delay: calc(80ms * var(--xd-sidebar-reveal));
+}
+html.xm-native .xd-sidebar :is(.xd-brand-name, .xm-menu-item > span, .xm-version) {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.xm-native .xd-sidebar .xm-menu-parent .xm-caret {
+  display: inline-flex;
+  transform: rotate(-90deg);
+}
+html.xm-native .xd-sidebar .xm-version {
+  margin: 5px 9px 0;
+  color: var(--xd-muted);
+  white-space: nowrap;
+}
+html.xm-native .xd-sidebar .xm-queue-badge:not([hidden]) {
+  position: absolute;
+  min-width: 14px;
+  top: 2px;
+  right: 2px;
+  margin: 0;
+  padding: 0 3px;
+  font-size: 9px;
+  line-height: 14px;
+}
+
+.xd-controls { display: flex; gap: 2px; flex-shrink: 0; }
+.xd-window-grip {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  min-height: 30px;
+  -webkit-app-region: drag;
+  app-region: drag;
+  user-select: none;
+}
+.xd-window-grip::before {
+  content: '';
+  width: 15px;
+  height: 3px;
+  border-block: 1px solid currentColor;
+  color: var(--xd-muted);
+  opacity: .65;
+}
+.xd-controls button {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 30px;
+  padding: 7px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--xd-muted);
+  cursor: pointer;
+}
+.xd-controls button:hover { background: var(--xd-hover); color: var(--xd-ink); }
+.xd-controls button:last-child:hover { background: #d42d3c; color: white; }
+.xd-controls svg { width: 15px; height: 15px; }
+.xd-controls .xd-theme-toggle {
+  margin-right: 4px;
+  background: var(--xd-hover);
+  color: var(--xd-ink);
+}
+.xd-controls .xd-theme-toggle:hover { background: var(--xm-primary-soft, var(--xd-hover)); }
+.xd-controls-floating { position: fixed; top: 11px; right: 12px; z-index: 2000; }
+.xd-drag-strip {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 7px;
+  -webkit-app-region: drag;
+  app-region: drag;
+  z-index: 2000;
+}
+
+html.xm-native :is(.xm-hm-sales-tip, .xm-hm-tip, .xm-hm-pop, .xm-hm-head-pop) {
+  background: var(--xd-surface) !important;
+  color: var(--xd-ink) !important;
+  border-color: var(--xd-line) !important;
+  box-shadow: var(--xm-shadow) !important;
+  backdrop-filter: none;
+}
+
+@media (max-width: 1050px) {
+  html.xm-native .xm-workspace { padding-inline: 13px !important; }
+  .xd-controls button { width: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.xm-native .xd-sidebar, html.xm-native .xd-sidebar * { transition: none; }
+}

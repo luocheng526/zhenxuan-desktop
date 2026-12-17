@@ -1,0 +1,230 @@
+/* Website modules have a mix of shared and module-local color tokens. */
+html.xm-native[data-xd-appearance] {
+  --xm-bg-page: var(--xm-bg);
+  --xm-bg-sidebar: var(--xm-sider);
+  --xm-bg-card: var(--xm-card);
+  --xm-bg-hover: var(--xm-hover);
+  --xm-bg-table-header: var(--xd-panel);
+  --xm-border: var(--xm-line);
+  --xm-border-light: var(--xm-line);
+  --xm-line-soft: var(--xm-line);
+  --xm-table-head: var(--xd-panel);
+  --xm-text: var(--xm-ink);
+  --xm-text-primary: var(--xm-ink);
+  --xm-text-secondary: var(--xm-muted);
+  --xm-text-tertiary: var(--xm-muted);
+  --xm-surface: var(--xm-card);
+  --xm-accent: var(--xm-primary);
+  --xm-primary-hover: var(--xm-primary-deep);
+  --xm-primary-active: var(--xm-primary-deep);
+  --xm-primary-light: var(--xm-primary-soft);
+
+  & .xm-workspace {
+    background: var(--xd-workspace-paint);
+  }
+  & .xm-workspace > .xm-pane { background: transparent; }
+  & .xm-workspace > .xm-pane.xm-ui-scope { background: transparent; }
+
+  & .xm-ui-scope {
+    --xm-ui-bg: var(--xm-bg);
+    --xm-ui-surface: var(--xm-card);
+    --xm-ui-surface-soft: var(--xm-top);
+    --xm-ui-border: var(--xm-line);
+    --xm-ui-border-strong: color-mix(in srgb, var(--xm-line) 75%, var(--xm-muted));
+    --xm-ui-text: var(--xm-ink);
+    --xm-ui-text-secondary: var(--xm-muted);
+    --xm-ui-text-muted: var(--xm-muted);
+    --xm-ui-primary: var(--xm-primary);
+    --xm-ui-primary-hover: var(--xm-primary-deep);
+    --xm-ui-primary-soft: var(--xm-primary-soft);
+    --xm-ui-radius-sm: max(5px, calc(var(--xd-radius) - 3px));
+    --xm-ui-radius-md: var(--xd-radius);
+    --xm-ui-radius-lg: calc(var(--xd-radius) + 4px);
+    --xm-ui-shadow: var(--xm-shadow);
+    --xm-ui-shadow-hover: var(--xm-shadow);
+  }
+  & .xm-ui-scope .xm-ui-button:not(.xm-ui-button--secondary, :disabled) {
+    color: var(--xd-action-ink);
+    box-shadow: var(--xm-shadow);
+  }
+  & .xm-ui-scope :is(.xm-ui-button, .xm-ui-tab, .xm-ui-text-action):focus-visible {
+    outline-color: color-mix(in srgb, var(--xm-primary) 60%, transparent);
+  }
+  & .xm-ui-scope :is(.xm-ui-card, .xm-ui-stat-card, .xm-ui-filter-toolbar) {
+    border-color: var(--xd-module-border);
+    box-shadow: var(--xm-shadow);
+  }
+  & .xm-ui-scope .xm-ui-stat-card {
+    background: linear-gradient(150deg, var(--xm-card) 40%, var(--xd-card-wash));
+  }
+
+  & :is(.wc, .wc-dialog, .wc-dashboard, .wc-overview-page, .wc-compact-dashboard, .wc-overview-intro) {
+    --wc-bg: var(--xm-bg);
+    --wc-blue: var(--xm-primary);
+    --wc-ink: var(--xm-ink);
+    --wc-muted: var(--xm-muted);
+    --wc-line: var(--xm-line);
+    --wc-dash-canvas: var(--xm-bg);
+    --wc-dash-field: var(--xm-top);
+    --wc-dash-heading: var(--xm-ink);
+    --wc-dash-line: var(--xm-line);
+    --wc-dash-soft: var(--xm-primary-soft);
+    --wc-dash-surface: var(--xm-card);
+    --wc-dash-text: var(--xm-ink);
+    --wc-dash-chart-new: var(--xd-chart-yesterday);
+    --wc-dash-chart-done: var(--xd-chart-today);
+    --wc-overview-intro-start: var(--xd-card-wash);
+    --wc-overview-intro-mid: var(--xm-card);
+    --wc-overview-intro-end: var(--xd-panel);
+    --wc-overview-intro-line: var(--xm-line);
+    color: var(--xm-ink);
+  }
+  & :is(.wc, .wc-dialog) :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea, .wc-btn:not(.primary, .danger), .wc-people-picker > summary) {
+    background-color: var(--xm-card);
+    border-color: var(--xm-line);
+    color: var(--xm-ink);
+  }
+  & :is(.wc, .wc-dialog) :is(.wc-btn.primary, .wc-people-done) {
+    background: var(--xm-primary);
+    border-color: var(--xm-primary);
+    color: var(--xd-action-ink);
+  }
+  & :is(.wc, .wc-dialog) :is(.wc-subtabs button.active, .wc-people-option.selected, .wc-table tbody tr:hover) {
+    background: var(--xm-primary-soft);
+    border-color: var(--xm-line);
+    color: var(--xm-ink);
+  }
+
+  & :is(.xm-content, #xm-content) {
+    & :is(.academy-dashboard, .academy-page) {
+      --academy-blue: var(--xm-primary);
+      --academy-blue-soft: var(--xm-primary-soft);
+      --academy-ink: var(--xm-ink);
+      --academy-muted: var(--xm-muted);
+    }
+    & .academy-dashboard { background: linear-gradient(150deg, var(--xd-card-wash), var(--xm-bg)); border-color: var(--xm-primary); }
+    & .academy-hero-banner { background: linear-gradient(120deg, var(--xd-hero-start), var(--xd-hero-end)); }
+    & .academy-primary-btn { background: var(--xm-primary); color: var(--xd-action-ink); }
+    & .academy-course-tabs button:is(.active, .is-active, .is-on, [aria-selected="true"]) {
+      background: var(--xm-primary-soft);
+      border-color: var(--xm-line);
+      color: var(--xm-primary);
+      box-shadow: none;
+    }
+    & :is(.academy-quick-panel, .academy-section-head) h2::before { background: var(--xm-primary); }
+    & :is(.academy-plain-btn, .academy-search-box, .academy-recommend-item) {
+      background-color: var(--xm-card);
+      color: var(--xm-ink);
+      border-color: var(--xm-line);
+    }
+    & :is(.org-console, #org-console, .org-shell, .org-compact) {
+      --oc-bg: var(--xm-bg);
+      --oc-card: var(--xm-card);
+      --oc-top: var(--xm-top);
+      --oc-text: var(--xm-ink);
+      --oc-muted: var(--xm-muted);
+      --oc-line: var(--xm-line);
+      --oc-frame: var(--xm-line);
+      --oc-accent: var(--xm-primary);
+      --oc-accent-soft: var(--xm-primary-soft);
+      --oc-blue: var(--xm-primary);
+      --oc-shadow: var(--xm-shadow);
+      --oc-radius: var(--xd-radius);
+    }
+    & .people-page.org-console {
+      background: linear-gradient(155deg, var(--xd-card-wash), var(--xm-bg) 48%);
+      color: var(--xm-ink);
+    }
+    & .org-console-brand h1 { color: var(--xm-primary); }
+    & :is(.org-console-brand p, .org-hero-kpi .label, .org-hero-kpi .hint) { color: var(--xm-muted); }
+    & .org-console-mark {
+      background: linear-gradient(160deg, var(--xd-hero-start), var(--xd-hero-end));
+      box-shadow: var(--xm-shadow);
+    }
+    & .org-hero-kpi .value { color: var(--xm-ink); font-family: var(--xd-number-font); }
+    & :is(.people-page button.org-tab, .org-tab) {
+      background: var(--xm-card);
+      color: var(--xm-ink);
+      border-radius: var(--xd-radius);
+      box-shadow: var(--xm-shadow);
+    }
+    & :is(.people-page button.org-tab, .org-tab):hover { background: var(--xm-primary-soft); color: var(--xm-primary); }
+    & :is(.people-page button.org-tab.is-active, .org-tab.is-active) {
+      background: var(--xm-primary);
+      color: var(--xd-action-ink);
+      box-shadow: var(--xm-shadow);
+    }
+    & .people-page :is(.org-toolbar, .org-actions, .people-form) button:not(.ghost, .danger, :disabled) {
+      background: var(--xm-primary);
+      border-color: var(--xm-primary);
+      color: var(--xd-action-ink);
+    }
+    & :is(.hr-app, .hr-home, .hr-shell, .hr-panel, .hr-dashboard) {
+      --hr-ink: var(--xm-ink);
+      --hr-line: var(--xm-line);
+      --hr-muted: var(--xm-muted);
+      --hr-primary: var(--xm-primary);
+      --hr-surface: var(--xm-card);
+      --hr-tint: var(--xm-primary-soft);
+    }
+    & :is(.fb-overview, .fb-panel) {
+      --fb-blue: var(--xm-primary);
+      --fb-ink: var(--xm-ink);
+      --fb-line: var(--xm-line);
+      --fb-muted: var(--xm-muted);
+      --fb-quiet: var(--xm-top);
+      --fb-soft: var(--xm-primary-soft);
+      --fb-surface: var(--xm-card);
+    }
+    & :is(.ch-page, .ch-root, .ch-dashboard, .data-page, .data-overview, .data-scope) {
+      --ch-bg: var(--xm-bg);
+      --ch-card: var(--xm-card);
+      --ch-ink: var(--xm-ink);
+      --ch-line: var(--xm-line);
+      --ch-primary: var(--xm-primary);
+    }
+    & :is(.xr-page, .xr-root, .xr-shell, .xr-report) {
+      --xr-accent: var(--xm-primary);
+      --xr-card: var(--xm-card);
+      --xr-ink: var(--xm-ink);
+      --xr-line: var(--xm-line);
+      --xr-muted: var(--xm-muted);
+      --xr-soft: var(--xm-primary-soft);
+    }
+    & :is(.sp-shell, .sp-page, .sp-product-page, .sp-table) {
+      --sp-accent-tint: var(--xm-primary-soft);
+      --sp-accent: var(--xm-primary);
+      --sp-border: var(--xm-line);
+      --sp-ink: var(--xm-ink);
+      --sp-muted: var(--xm-muted);
+      --sp-surface: var(--xm-card);
+    }
+    & :is(.wc-card, .wc-kpi, .wc-toolbar, .wc-dash-tile, .wc-dash-chart, .wc-people-panel,
+      .academy-home-card, .academy-metric, .academy-quick-panel, .org-card, .org-chart-card, .org-hero-kpi,
+      .hr-card, .fb-panel, .bd-panel, .bd-filter-panel, .ch-card, .ch-panel, .xr-card, .kpi-card, .panel) {
+      background-color: var(--xm-card);
+      color: var(--xm-ink);
+      border-color: var(--xm-line);
+      border-radius: var(--xd-radius);
+    }
+    & :is(.wc-table, .org-table, .hr-table, .bd-table, .ch-table, .xr-table, .xm-ui-table) thead th {
+      background-color: var(--xd-panel);
+      color: var(--xm-muted);
+      border-color: var(--xm-line);
+    }
+    & :is(.wc-table, .org-table, .hr-table, .bd-table, .ch-table, .xr-table, .xm-ui-table) td { border-color: var(--xm-line); }
+  }
+
+  & .login-hero .hero-mascot { background: var(--xd-mascot-image) center bottom / contain no-repeat; }
+  & .login-hero .hero-mascot img { visibility: hidden; }
+}
+
+html.xm-native[data-xd-appearance="one-piece"] {
+  --xd-hero-start: #254c70;
+  --xd-hero-end: #924637;
+}
+
+html.xm-native[data-xd-appearance="kuromi"] {
+  --xd-hero-start: #503385;
+  --xd-hero-end: #77417e;
+}

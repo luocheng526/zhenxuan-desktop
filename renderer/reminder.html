@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>甄选未来提醒</title>
+<link rel="stylesheet" href="update-theme.css">
+<link rel="stylesheet" href="reminder.css">
+<link rel="stylesheet" href="themes/auxiliary.css">
+<body class="update-ui">
+<main>
+  <div class="notice-brand"><img src="../assets/logo-transparent.png" alt="甄选未来" width="29" height="29"></div>
+  <header><span id="category"></span><span id="priority" hidden></span><span id="count"></span></header>
+  <div class="notice-art" aria-hidden="true"></div>
+  <div class="heading"><h1 id="title"></h1><span id="version" hidden></span></div>
+  <p id="text"></p>
+  <section id="rebate-details" hidden aria-label="店铺消耗详情">
+    <p id="rebate-shop"></p>
+    <p id="rebate-period"></p>
+    <dl id="rebate-funds"></dl>
+  </section>
+  <button type="button" id="dismiss-update" data-action="later" title="稍后提醒" aria-label="关闭，稍后提醒" hidden>×</button>
+  <footer>
+    <span id="status" role="status"></span>
+    <button type="button" class="quiet" data-action="today" hidden>今日不再提醒</button>
+    <button type="button" data-action="later">稍后提醒</button>
+    <button type="button" data-action="confirm">确认收到</button>
+    <button type="button" class="update-primary" data-action="open" id="open">查看详情</button>
+  </footer>
+</main>
+<script src="theme-auxiliary.js"></script>
+<script src="reminder.js"></script>
+</body>
+</html>

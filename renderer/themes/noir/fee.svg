@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 144">
+<defs>
+<linearGradient id="foil" x1=".1" y1="0" x2=".76" y2=".86">
+<stop stop-color="#a66d34"/><stop offset=".19" stop-color="#fff6d7"/><stop offset=".36" stop-color="#f2ca8c"/><stop offset=".52" stop-color="#b27840"/><stop offset=".68" stop-color="#ffe3ac"/><stop offset=".81" stop-color="#ffefc4"/><stop offset="1" stop-color="#ad6b2e"/>
+</linearGradient>
+<linearGradient id="edge"><stop stop-color="#fff9e4"/><stop offset=".18" stop-color="#f2bc71"/><stop offset=".37" stop-color="#7c4523"/><stop offset=".64" stop-color="#fff4d3"/><stop offset=".88" stop-color="#ac652b"/><stop offset="1" stop-color="#ffe1a1"/></linearGradient>
+<linearGradient id="shadow" x2="0" y2="1"><stop stop-color="#fff3d6"/><stop offset=".45" stop-color="#cc914b"/><stop offset="1" stop-color="#633719"/></linearGradient>
+<radialGradient id="glare"><stop stop-color="#fff"/><stop offset=".18" stop-color="#fff4c7" stop-opacity=".8"/><stop offset="1" stop-color="#ffaf43" stop-opacity="0"/></radialGradient>
+<g id="spark"><circle r="25" fill="url(#glare)"/><path d="M0-18Q1 0 21 0Q0 1 0 18Q-1 0-21 0Q0-1 0-18" fill="#fff9e9"/></g>
+</defs>
+<g transform="rotate(-9 96 72)" stroke-linejoin="round">
+<path d="M27 41L67 65L96 18L125 65L165 41L146 104H46Z" fill="url(#foil)" stroke="url(#edge)" stroke-width="4"/>
+<path d="M27 41L67 65L46 104ZM165 41L125 65L146 104Z" fill="url(#shadow)"/>
+<path d="M46 104L96 18L146 104Z" fill="url(#edge)"/>
+<path d="M46 104L96 18L96 97Z" fill="url(#foil)"/>
+<path d="M96 51L107 72L96 86L85 72Z" fill="#553921" stroke="#ffe4b7" stroke-width="2"/>
+<path d="M45 106Q96 93 147 106L144 121Q96 111 48 121Z" fill="url(#edge)" stroke="#f6d69d" stroke-width="2"/>
+<g fill="url(#foil)" stroke="#fff2ce"><circle cx="27" cy="41" r="6"/><circle cx="165" cy="41" r="6"/><circle cx="96" cy="18" r="7"/></g>
+<use href="#spark" transform="translate(96 15) scale(.86)"/><use href="#spark" transform="translate(140 103) scale(.7)"/></g>
+</svg>

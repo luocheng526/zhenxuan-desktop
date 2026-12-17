@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 144 132"><defs><linearGradient id="sun" x2=".3" y2="1"><stop stop-color="#d34227"/><stop offset="1" stop-color="#ec9674"/></linearGradient></defs>
+<circle cx="78" cy="65" r="46" fill="url(#sun)"/>
+<path fill="#fff2de" opacity=".7" d="M26 75H73L39 78H30ZM80 49H132L113 52H84ZM48 95H131L100 98Z"/>
+<path fill="#211e20" d="M10 113 L39 87 Q51 70 70 70 Q88 58 96 61 Q107 54 113 63 L132 69 L114 69 Q109 74 103 74 Q100 85 83 88 L74 91 L85 99 L75 95 L79 103 L67 91 Q59 94 49 92 L27 113 L26 109 L13 118 L22 107Z"/>
+<path fill="#30282a" d="M66 73 Q77 53 94 36 L100 8 Q104 23 99 39 L107 18 L104 44 L111 33 L107 51 L112 47 Q109 55 95 64Z"/>
+<path fill="#211e20" d="M78 78 Q61 68 53 51 Q37 50 14 22 Q31 35 43 37 L9 6 Q33 22 46 25 L19 1 L55 20 L36 2 L64 20 L57 7 L78 28 L76 16 L87 42 L90 34 Q97 44 90 62 L98 62Z"/>
+<path fill="#675650" d="M31 17 L69 38 L77 52 L63 41 L76 60 L46 39 L63 47Z M40 89 L79 79 L61 86Z"/>
+<circle cx="108" cy="64" r="1.4" fill="#ff4925"/></svg>

@@ -1,0 +1,60 @@
+{
+  "name": "zhenxuan-future-desktop",
+  "version": "0.3.1710",
+  "private": true,
+  "description": "甄选未来员工桌面应用",
+  "author": "甄选未来",
+  "main": "main.cjs",
+  "scripts": {
+    "dev": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "pack:win": "node scripts/pack-win.cjs",
+    "pack:mac": "node scripts/pack-sparkle.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "cn.xingmai.zhenxuan.desktop",
+    "productName": "甄选未来",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "*.cjs",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "artifactName": "ZhenxuanFuture-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "target": "portable",
+      "executableName": "ZhenxuanFuture",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "minimumSystemVersion": "13.0",
+      "extendInfo": {
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
+      },
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.business",
+      "hardenedRuntime": true
+    },
+    "nsis": {
+      "artifactName": "ZhenxuanFuture-Setup-${version}-win-${arch}.${ext}",
+      "oneClick": true,
+      "perMachine": false
+    },
+    "portable": {
+      "useZip": true
+    }
+  }
+}

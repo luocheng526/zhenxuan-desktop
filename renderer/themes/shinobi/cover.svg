@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="600" viewBox="0 0 1080 600">
+  <defs>
+    <radialGradient id="silk" cx=".45" cy=".24" r=".5" gradientTransform="translate(.05 .13) scale(.92 .63)">
+      <stop stop-color="#fff7e5" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#fff7e5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crimson" x1=".45" y1="0" x2=".61" y2="1">
+      <stop stop-color="#ff3642"/>
+      <stop offset=".48" stop-color="#df0d25"/>
+      <stop offset="1" stop-color="#af0018"/>
+    </linearGradient>
+    <pattern id="twill" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M0 5 5 0M4 6 6 4" stroke="#936e68" stroke-opacity=".064"/>
+    </pattern>
+    <g id="cloud" stroke="#fff8ec" stroke-linejoin="round" stroke-width="4.5">
+      <path fill="url(#crimson)" d="M1 59 Q22 88 44 65 Q52 55 61 56 C57 31 77 16 100 21 C114 -9 154 -4 165 23 C215 17 220 103 164 103 C155 129 126 138 108 125 C88 143 56 136 55 111 C26 117 7 96 1 59Z"/>
+      <path stroke="none" fill="#fff8ec" d="M98 20 C80 68 154 71 136 21 C147 63 89 59 102 20Z M164 105 C119 101 149 38 174 76 C152 48 125 94 165 101Z M53 112 C51 77 89 75 90 101 C83 79 56 87 57 112Z"/>
+    </g>
+  </defs>
+  <path fill="url(#silk)" d="M0 0H1080V600H0Z"/>
+  <g fill="none" stroke="#9e6576" stroke-opacity=".09">
+    <path d="M20 218 Q225 178 323 93 T672 19 Q427 7 328 98 T20 218"/>
+    <path fill="#ab6b76" fill-opacity=".055" d="M117 202 Q243 171 354 87 T637 26 Q476 1 351 98 T117 202"/>
+    <path d="M519 345 Q755 130 1042 150 Q755 131 519 345"/>
+  </g>
+  <use xlink:href="#cloud" transform="translate(370 19) rotate(-6) scale(.61)"/>
+  <use xlink:href="#cloud" transform="translate(630 49) rotate(8) scale(.34)"/>
+  <use xlink:href="#cloud" transform="translate(154 91) rotate(13) scale(.41)"/>
+  <use xlink:href="#cloud" transform="translate(863 34) rotate(-9) scale(.83)"/>
+  <use xlink:href="#cloud" transform="translate(26 298) rotate(-14) scale(.94)"/>
+  <use xlink:href="#cloud" transform="translate(444 291) rotate(9) scale(.56)"/>
+  <use xlink:href="#cloud" transform="translate(713 274) rotate(-12) scale(.8)"/>
+  <use xlink:href="#cloud" transform="translate(245 468) rotate(-5) scale(.85)"/>
+  <use xlink:href="#cloud" transform="translate(910 426) rotate(14) scale(.64)"/>
+  <use xlink:href="#cloud" transform="translate(586 483) rotate(6) scale(.39)"/>
+  <path fill="url(#twill)" d="M0 0H1080V600H0Z"/>
+</svg>

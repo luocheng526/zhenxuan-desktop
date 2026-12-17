@@ -1,0 +1,83 @@
+
+html[data-xd-aux-theme] .update-ui {
+  --update-ink: var(--aux-ink);
+  --update-muted: var(--aux-muted);
+  --update-line: var(--aux-line);
+  --update-blue: var(--aux-accent);
+  --update-blue-hover: var(--aux-accent);
+  --update-blue-soft: color-mix(in srgb, var(--aux-accent) 13%, var(--aux-card));
+  --aux-success: color-mix(in srgb, var(--aux-ink) 58%, #138751);
+  --aux-error: color-mix(in srgb, var(--aux-ink) 58%, #cf3457);
+  color: var(--aux-ink);
+  background: var(--aux-bg);
+  accent-color: var(--aux-accent);
+}
+html[data-xd-aux-theme] body.update-ui main {
+  --quiet: var(--aux-muted);
+  --rule: var(--aux-line);
+  --glow: color-mix(in srgb, var(--aux-accent) 30%, transparent);
+  --accent-text: var(--aux-accent);
+  --surface-top: var(--aux-card);
+  --surface-mid: var(--aux-bg);
+  --surface-bottom: var(--aux-bg);
+  --card-border: var(--aux-line);
+  --button-top: var(--aux-accent);
+  --button-bottom: var(--aux-accent);
+  background: linear-gradient(154deg, var(--aux-card), var(--aux-bg));
+  color: var(--aux-ink);
+  box-shadow: none;
+}
+html[data-xd-aux-theme] body.update-ui :is(.window-bar, .hero, footer, .notice-brand, .versions) {
+  color: var(--aux-ink);
+  border-color: var(--aux-line);
+}
+html[data-xd-aux-theme] body.update-ui :is(.window-bar, footer) { background-color: var(--aux-card); }
+html[data-xd-aux-theme] body.update-ui :is(p, .window-label, .version, .version strong, #status, .step-state) {
+  color: var(--aux-muted);
+}
+html[data-xd-aux-theme] body.update-ui :is(.details, .notes-scroll, .section-heading, .steps li, #count, #version) {
+  color: var(--aux-ink);
+  border-color: var(--aux-line);
+  scrollbar-color: var(--aux-muted) transparent;
+}
+html[data-xd-aux-theme] body.update-ui .details {
+  background: var(--aux-card);
+  border-radius: max(4px, var(--aux-radius));
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--aux-ink) 15%, transparent);
+}
+html[data-xd-aux-theme] body.update-ui :is(#category, #count, .version-next strong, #percent) { color: var(--aux-accent); }
+html[data-xd-aux-theme] body.update-ui :is(#count, #version, .steps li, #notes-toggle:hover) { background: var(--update-blue-soft); }
+html[data-xd-aux-theme] body.update-ui .steps li[data-step="done"] :is(.step-icon, .step-state),
+html[data-xd-aux-theme] body.update-ui #status[data-verified] { color: var(--aux-success); }
+html[data-xd-aux-theme] body.update-ui[data-status="error"] #status,
+html[data-xd-aux-theme] body.update-ui .steps li[data-step="paused"] .step-state { color: var(--aux-error); }
+html[data-xd-aux-theme] body.update-ui progress::-webkit-progress-bar { background: var(--update-blue-soft); }
+html[data-xd-aux-theme] body.update-ui progress::-webkit-progress-value { background: var(--aux-accent); }
+html[data-xd-aux-theme] body.update-ui button:not(#window-close) {
+  border-color: var(--aux-line);
+  border-radius: max(3px, calc(var(--aux-radius) * .7));
+  color: var(--aux-ink);
+  background: var(--aux-card);
+}
+html[data-xd-aux-theme] body.update-ui :is(button.update-primary, button#open) {
+  background: linear-gradient(170deg, var(--aux-accent), color-mix(in srgb, var(--aux-accent) 92%, var(--aux-ink)));
+  color: var(--aux-contrast);
+  border-color: var(--aux-accent);
+}
+html[data-xd-aux-theme] body.update-ui button:focus-visible { outline-color: var(--aux-accent); }
+html[data-xd-aux-theme] body.update-ui #window-close:not(:hover) { color: var(--aux-ink); }
+html[data-xd-aux-theme] body.update-ui :is(.hero, .hero-art, .notice-art) {
+  background: radial-gradient(ellipse at 89% 30%, var(--update-blue-soft), transparent 70%);
+}
+html[data-xd-aux-theme="shinobi"] body.update-ui :is(.hero, .hero-art, .notice-art) {
+  background-image: repeating-linear-gradient(137deg, transparent 0 15px, color-mix(in srgb, var(--aux-accent) 16%, transparent) 15px 16px),
+    radial-gradient(ellipse at 92% 27%, var(--update-blue-soft), transparent 68%);
+}
+html[data-xd-aux-theme="ribbon"] body.update-ui :is(.hero, .hero-art, .notice-art) {
+  background: radial-gradient(circle, color-mix(in srgb, var(--aux-accent) 20%, transparent) 1px, transparent 1.5px) 0 0 / 17px 17px,
+    radial-gradient(ellipse at 92% 27%, var(--update-blue-soft), transparent 68%);
+}
+html[data-xd-aux-theme][data-xd-aux-motion="off"] body.update-ui :is(main, .hero-art, .hero-art::after, .update-sweep, .notice-art) {
+  animation: none !important;
+  transition: none !important;
+}

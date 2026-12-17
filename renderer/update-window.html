@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>甄选未来 · 版本更新</title>
+<link rel="stylesheet" href="update-theme.css">
+<link rel="stylesheet" href="update-window.css">
+<link rel="stylesheet" href="themes/auxiliary.css">
+<body class="update-ui">
+<main>
+  <div class="window-bar" id="window-bar" hidden>
+    <img src="../assets/logo-transparent.png" alt="" width="15" height="15">
+    <span>甄选未来</span>
+    <span class="window-label">版本更新</span>
+    <button type="button" id="window-close" aria-label="关闭版本更新" hidden>×</button>
+  </div>
+  <header class="hero">
+    <div class="hero-art" aria-hidden="true"></div>
+    <div class="update-sweep" id="update-sweep" aria-hidden="true" hidden></div>
+    <div class="hero-copy">
+      <h1 id="headline">正在检查版本</h1>
+      <div class="versions" aria-label="版本">
+        <span class="version version-current"><span>当前</span><strong id="current-version">—</strong></span>
+        <span id="next-arrow" aria-hidden="true" hidden>→</span>
+        <span class="version version-next" id="next-version-chip" hidden><span>新版</span><strong id="next-version"></strong></span>
+      </div>
+    </div>
+  </header>
+  <div class="details">
+    <section id="progress-section" aria-labelledby="progress-heading" hidden>
+      <div class="section-heading">
+        <h2 id="progress-heading">更新进度</h2>
+        <span id="percent" hidden></span>
+      </div>
+      <progress id="progress" max="100" value="0" aria-label="下载安装包进度" hidden></progress>
+      <ol class="steps">
+        <li id="step-package"><span class="step-icon" aria-hidden="true"></span><span>下载并校验安装包</span><span class="step-state"></span></li>
+        <li id="step-install"><span class="step-icon" aria-hidden="true"></span><span>准备安装并退出 App</span><span class="step-state"></span></li>
+        <li id="step-reopen"><span class="step-icon" aria-hidden="true"></span><span>安装并重新打开甄选未来</span><span class="step-state"></span></li>
+      </ol>
+    </section>
+    <section id="notes-section" aria-labelledby="notes-heading">
+      <div class="section-heading notes-heading">
+        <h2 id="notes-heading">本次更新</h2>
+        <button id="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-scroll" hidden>展开</button>
+      </div>
+      <div class="notes-scroll" id="notes-scroll" tabindex="0" role="region" aria-labelledby="notes-heading">
+        <ul id="notes"></ul>
+        <p id="no-notes">获取新版后，这里会显示更新说明。</p>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <div class="result">
+      <p id="status" class="status" role="status"></p>
+      <p id="save-hint" class="save-hint" hidden>请先保存手头的工作。</p>
+    </div>
+    <div class="actions">
+      <button id="later" type="button">关闭</button>
+      <button id="secondary" type="button" hidden>取消下载</button>
+      <button id="primary" type="button" class="update-primary" hidden>更新并重启</button>
+    </div>
+  </footer>
+</main>
+<script src="theme-auxiliary.js"></script>
+<script src="update-window.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 144">
+<defs>
+<linearGradient id="foil" x1=".1" y1="0" x2=".76" y2=".86">
+<stop stop-color="#a66d34"/><stop offset=".19" stop-color="#fff6d7"/><stop offset=".36" stop-color="#f2ca8c"/><stop offset=".52" stop-color="#b27840"/><stop offset=".68" stop-color="#ffe3ac"/><stop offset=".81" stop-color="#ffefc4"/><stop offset="1" stop-color="#ad6b2e"/>
+</linearGradient>
+<linearGradient id="edge"><stop stop-color="#fff9e4"/><stop offset=".18" stop-color="#f2bc71"/><stop offset=".37" stop-color="#7c4523"/><stop offset=".64" stop-color="#fff4d3"/><stop offset=".88" stop-color="#ac652b"/><stop offset="1" stop-color="#ffe1a1"/></linearGradient>
+<linearGradient id="shadow" x2="0" y2="1"><stop stop-color="#fff3d6"/><stop offset=".45" stop-color="#cc914b"/><stop offset="1" stop-color="#633719"/></linearGradient>
+<radialGradient id="glare"><stop stop-color="#fff"/><stop offset=".18" stop-color="#fff4c7" stop-opacity=".8"/><stop offset="1" stop-color="#ffaf43" stop-opacity="0"/></radialGradient>
+<g id="spark"><circle r="25" fill="url(#glare)"/><path d="M0-18Q1 0 21 0Q0 1 0 18Q-1 0-21 0Q0-1 0-18" fill="#fff9e9"/></g>
+</defs>
+<g transform="rotate(-13 96 72)" fill="none">
+<path d="M96 72C72 42 62 34 46 34C3 34 3 110 46 110C62 110 72 102 96 72S130 34 146 34C189 34 189 110 146 110C130 110 120 102 96 72Z" stroke="#683c1c" stroke-width="23" transform="translate(1 6)"/>
+<path d="M96 72C72 42 62 34 46 34C3 34 3 110 46 110C62 110 72 102 96 72S130 34 146 34C189 34 189 110 146 110C130 110 120 102 96 72Z" stroke="url(#edge)" stroke-width="23" transform="translate(0 4)"/>
+<path d="M96 72C72 42 62 34 46 34C3 34 3 110 46 110C62 110 72 102 96 72S130 34 146 34C189 34 189 110 146 110C130 110 120 102 96 72Z" stroke="#ffedbc" stroke-width="22"/>
+<path d="M96 72C72 42 62 34 46 34C3 34 3 110 46 110C62 110 72 102 96 72S130 34 146 34C189 34 189 110 146 110C130 110 120 102 96 72Z" stroke="url(#foil)" stroke-width="20"/>
+<path d="M61 35Q80 42 105 77L97 90L76 66L56 46Z" fill="#5c341b" opacity=".34"/>
+<path d="M71 100C92 81 107 53 121 44" stroke="url(#shadow)" stroke-width="22" transform="translate(0 3)"/>
+<path d="M71 100C92 81 107 53 121 44" stroke="url(#edge)" stroke-width="22"/>
+<path d="M71 100C92 81 107 53 121 44" stroke="url(#foil)" stroke-width="20"/>
+<path d="M9 76Q7 31 42 23M78 79Q91 64 104 48M121 107Q157 137 180 93" stroke="#fff5d3" stroke-width="1.8"/>
+<use href="#spark" transform="translate(31 26)"/><use href="#spark" transform="translate(164 116) scale(.7)"/></g>
+</svg>

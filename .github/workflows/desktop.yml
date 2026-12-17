@@ -1,0 +1,97 @@
+name: Desktop installers
+run-name: desktop ${{ inputs.version }} ${{ inputs.platform }}
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Desktop version
+        type: string
+        required: true
+      platform:
+        type: choice
+        options: [both, win, mac]
+        default: both
+      upgrade_test:
+        description: Perform isolated Sparkle upgrade and relaunch
+        type: boolean
+        default: false
+permissions: {}
+jobs:
+  build:
+    if: github.repository == 'luocheng526/zhenxuan-desktop' && github.ref == 'refs/heads/main' && github.actor == 'luocheng526'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.platform == 'mac' && '["macos-15"]' || inputs.platform == 'win' && '["windows-2022"]' || '["windows-2022","macos-15"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies and test
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^0\.3\.(0|[1-9][0-9]{0,4})$ ]] && (( ${VERSION##*.} <= 65535 )) || exit 1
+          npm install --global pnpm@10.28.2
+          pnpm install --frozen-lockfile --ignore-scripts
+          node node_modules/electron/install.js
+          node scripts/prepare-site-release.cjs "$VERSION"
+          pnpm test
+      - name: Build Windows installers
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm pack:win --publish never
+          node scripts/update-manifest.cjs
+      - name: Build and validate universal Mac installer
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm exec electron test/desktop-reminders-smoke.cjs
+          MAC_RELEASE_VERSION="$VERSION"
+          pnpm pack:mac "$MAC_RELEASE_VERSION"
+          dmg="dist/ZhenxuanFuture-$MAC_RELEASE_VERSION-mac-universal.dmg"
+          hdiutil verify "$dmg"
+          mount=$(mktemp -d)
+          hdiutil attach "$dmg" -readonly -nobrowse -mountpoint "$mount"
+          trap 'hdiutil detach "$mount"' EXIT
+          app="$mount/甄选未来.app"
+          plist="$app/Contents/Info.plist"
+          executable=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$plist")
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$plist")" = "$MAC_RELEASE_VERSION"
+          test "$(/usr/libexec/PlistBuddy -c 'Print SUPublicEDKey' "$plist")" = "$(cat mac/release-public-key.txt)"
+          test "$(readlink "$mount/Applications")" = /Applications
+          lipo "$app/Contents/MacOS/$executable" -verify_arch arm64 x86_64
+          lipo "$app/Contents/MacOS/zhenxuan-sparkle" -verify_arch arm64 x86_64
+          codesign --verify --deep --strict "$app"
+          node - "$dmg" <<'NODE'
+          const { createRequire } = require('node:module');
+          const path = require('node:path');
+          const req = createRequire(require.resolve('electron-builder/package.json'));
+          const lib = path.dirname(req.resolve('app-builder-lib/package.json'));
+          const { buildBlockMap } = require(path.join(lib, 'out/targets/blockmap/blockmap.js'));
+          const filename = process.argv[2];
+          buildBlockMap(filename, 'gzip', filename + '.blockmap').catch(error => {
+            console.error(error.message);
+            process.exitCode = 1;
+          });
+          NODE
+      - name: Transfer verified files to a temporary draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/handoff.mjs
+      - name: Exercise signed Sparkle upgrade with ephemeral test key
+        if: runner.os == 'macOS' && inputs.upgrade_test
+        run: node scripts/verify-sparkle-upgrade.cjs

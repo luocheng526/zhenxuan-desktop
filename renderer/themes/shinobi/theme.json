@@ -1,0 +1,81 @@
+{
+  "order": 1,
+  "id": "shinobi",
+  "name": "火影忍者",
+  "studio": "晓组织 · 月下飞鸦",
+  "description": "宇智波鼬立于红月前，飞鸦掠过浅灰水墨远山。可在高级自定义里切换为白边红云纹样。",
+  "signature": "宇智波鼬 · 红月 · 水墨",
+  "swatches": [
+    "#eef0f2",
+    "#ffffff",
+    "#aa2326",
+    "#3e4551",
+    "#23262d"
+  ],
+  "defaults": {
+    "radius": 7,
+    "blur": 0,
+    "opacity": 43
+  },
+  "light": {
+    "bg": "#ebe6df",
+    "card": "#fffdf8",
+    "top": "#faf7f1",
+    "ink": "#342a28",
+    "muted": "#655950",
+    "line": "#d6c9bb",
+    "accent": "#ad2229",
+    "chart": "#496c59",
+    "rail": "#454450",
+    "railLine": "#665e63",
+    "railInk": "#fcebd2",
+    "railMuted": "#eee2d7",
+    "railHover": "#625660",
+    "railSelected": "#ff9b49",
+    "railAccent": "#2b1b10"
+  },
+  "dark": {
+    "bg": "#3d414d",
+    "card": "#343844",
+    "top": "#383c48",
+    "ink": "#fff5e7",
+    "muted": "#e0d6ce",
+    "line": "#636879",
+    "accent": "#ffa45f",
+    "chart": "#92bd9d",
+    "rail": "#30333e",
+    "railLine": "#625d65",
+    "railInk": "#ffe9cf",
+    "railMuted": "#e6d7c9",
+    "railHover": "#56515d",
+    "railSelected": "#ffa45f",
+    "railAccent": "#2e190e"
+  },
+  "icons": {
+    "/home": "M4 16 12 6l8 10M7 15v5h10v-5m-8 5v-3h6v3M3 9h4m10 0h4",
+    "/work": "M4 18a3 3 0 0 1 3-3h12v4H7a3 3 0 0 1 0-6h11V5H7a3 3 0 0 0-3 3v10M9 9h6",
+    "/bound": "M3 13c5-1 5-6 11-6 5 0 7 5 4 7-3 2-7 0-4-3m-9 6h7m2 3h5"
+  },
+  "portraits": true,
+  "scenes": [
+    {
+      "id": "moon",
+      "label": "宇智波鼬 · 月下飞鸦",
+      "image": "moon.webp",
+      "layers": {
+        "mist": "mist.webp"
+      },
+      "decorations": {
+        "pose-sales": "eye.svg",
+        "pose-spend": "raven.svg",
+        "pose-fee": "cloud.svg",
+        "sales-eye": "sales-eye.png"
+      }
+    },
+    {
+      "id": "clouds",
+      "label": "晓组织 · 绢底红云",
+      "image": "cover.svg"
+    }
+  ]
+}

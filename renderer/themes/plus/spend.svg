@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 108">
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2=".45"><stop offset="0.00" stop-color="#a55a13"/><stop offset="0.20" stop-color="#f6af32"/><stop offset="0.40" stop-color="#fff3be"/><stop offset="0.60" stop-color="#ffc75d"/><stop offset="0.80" stop-color="#ffe99d"/><stop offset="1.00" stop-color="#b76b16"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#cb781c"/><stop offset="0.17" stop-color="#ffffce"/><stop offset="0.33" stop-color="#f9b439"/><stop offset="0.50" stop-color="#a45608"/><stop offset="0.67" stop-color="#e79a20"/><stop offset="0.83" stop-color="#ffe485"/><stop offset="1.00" stop-color="#935111"/></linearGradient><linearGradient id="face" x1="0" y1="0" x2=".35" y2="1"><stop offset="0.00" stop-color="#fff4c1"/><stop offset="0.33" stop-color="#ffd681"/><stop offset="0.67" stop-color="#f7aa27"/><stop offset="1.00" stop-color="#ffd46e"/></linearGradient><linearGradient id="ink" x1="0" y1="0" x2="1" y2=".45"><stop offset="0.00" stop-color="#47495a"/><stop offset="0.33" stop-color="#252739"/><stop offset="0.67" stop-color="#111526"/><stop offset="1.00" stop-color="#383744"/></linearGradient><path id="s" d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11" fill="#fffbe8" stroke="#edb457" stroke-width="1"/><g id="coin"><path fill="url(#edge)" stroke="#ce841b" d="M0 0v9a33 9 0 0 0 66 0V0"/><ellipse cx="33" rx="33" ry="10" fill="url(#face)" stroke="#fff1bb"/><ellipse cx="33" rx="27" ry="7" fill="url(#gold)"/></g></defs>
+<g transform="rotate(6 76 54)">
+<use href="#coin" x="18" y="81"/><use href="#coin" x="17" y="70"/><use href="#coin" x="20" y="59"/><use href="#coin" x="18" y="48"/>
+<g transform="translate(95 54) rotate(22) scale(.87 1)">
+<circle cx="-7" cy="2" r="40" fill="url(#edge)"/><circle r="40" fill="url(#gold)" stroke="url(#edge)" stroke-width="2"/>
+<circle r="34" fill="#c37b1d" stroke="#fff1bb" stroke-width="2"/><circle cx="1" cy="2" r="32" fill="url(#face)"/>
+<path id="y" d="M-14-17 0-2 14-17M-13-2h26M-13 9h26M0-2v23" fill="none" stroke="#ab5c0d" stroke-width="6"/>
+<use href="#y" transform="translate(1 -2)" style="filter:brightness(1.9)"/>
+</g></g><use href="#s" x="44" y="24"/><use href="#s" transform="translate(132 68) scale(.7)"/>
+</svg>

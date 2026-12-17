@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 108">
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2=".45"><stop offset="0.00" stop-color="#a55a13"/><stop offset="0.20" stop-color="#f6af32"/><stop offset="0.40" stop-color="#fff3be"/><stop offset="0.60" stop-color="#ffc75d"/><stop offset="0.80" stop-color="#ffe99d"/><stop offset="1.00" stop-color="#b76b16"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#cb781c"/><stop offset="0.17" stop-color="#ffffce"/><stop offset="0.33" stop-color="#f9b439"/><stop offset="0.50" stop-color="#a45608"/><stop offset="0.67" stop-color="#e79a20"/><stop offset="0.83" stop-color="#ffe485"/><stop offset="1.00" stop-color="#935111"/></linearGradient><linearGradient id="face" x1="0" y1="0" x2=".35" y2="1"><stop offset="0.00" stop-color="#fff4c1"/><stop offset="0.33" stop-color="#ffd681"/><stop offset="0.67" stop-color="#f7aa27"/><stop offset="1.00" stop-color="#ffd46e"/></linearGradient><linearGradient id="ink" x1="0" y1="0" x2="1" y2=".45"><stop offset="0.00" stop-color="#47495a"/><stop offset="0.33" stop-color="#252739"/><stop offset="0.67" stop-color="#111526"/><stop offset="1.00" stop-color="#383744"/></linearGradient><path id="s" d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11" fill="#fffbe8" stroke="#edb457" stroke-width="1"/></defs>
+<g transform="translate(12 26) rotate(-12 64 36) skewX(5)">
+  <rect x="0" y="0" width="116" height="72" rx="10" fill="url(#edge)"/>
+  <rect x="0" y="-6" width="116" height="75" rx="10" fill="url(#face)" stroke="url(#gold)" stroke-width="2"/>
+  <rect x="10" y="-3" width="110" height="68" rx="9" fill="#723800" opacity=".4"/>
+  <rect x="12" y="-5" width="110" height="67" rx="9" fill="url(#edge)"/>
+  <rect x="12" y="-9" width="110" height="68" rx="9" fill="url(#ink)" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M24 42q30 12 94-31M25 44q55 11 93-28M27 46q55 12 91-25M45 50q42 7 73-23M63 53q28 2 54-20" stroke="url(#gold)" opacity=".55" fill="none"/>
+  <g transform="translate(31 7) scale(.89) skewX(-14)" fill="url(#gold)"><path fill-rule="evenodd" d="M0 20V0h14c9 0 9 14 0 14H6v6zm6-15v4h7c2.8 0 2.8-4 0-4zM23 0h6v15h11v5H23zm19 0h6v12q0 3 4 3t4-3V0h6v12q0 8-10 8t-10-8zm42 0v5H71q-2 2 0 2.5l9 1q6 1 3 8Q82 20 77 20H64v-5h13q2-1.5 0-2.5l-9-1Q62 10 65 3Q66 0 71 0Z"/></g>
+  <path d="M28 34h14m3 0h6" stroke="#ffd888" stroke-width="2"/>
+</g><use href="#s" x="127" y="19"/><use href="#s" transform="translate(15 77) scale(.67)"/>
+</svg>

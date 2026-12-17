@@ -1,0 +1,321 @@
+/* Module styles can outlive their tab. In particular, releases sets an
+   !important blue background on every pane while .oc-wrap is mounted. */
+html.xm-native[data-xd-appearance] {
+  & .xm-workspace > .xm-content.xm-pane.is-active#xm-content {
+    background: transparent !important;
+    color: var(--xm-ink);
+  }
+
+  /* The two older themes predate the personal-theme semantic palette. */
+  &:not([data-xd-personal]) {
+    --xd-success: #176343;
+    --xd-error: #a22339;
+    --xd-button-paint: var(--xm-primary);
+    &[data-theme="dark"] { --xd-success: #91dab8; --xd-error: #ffb0ba; }
+  }
+  --xd-row-hover: color-mix(in srgb, var(--xm-primary) 10%, var(--xm-card));
+  --xd-warning: #874508;
+  &[data-theme="dark"] { --xd-warning: #ffcc83; }
+
+  & .xm-ui-scope {
+    --xm-ui-green: var(--xd-success);
+    --xm-ui-red: var(--xd-error);
+    --xm-ui-orange: var(--xd-warning);
+    --xm-ui-purple: var(--xm-primary);
+    --xm-ui-green-soft: color-mix(in srgb, var(--xd-success) 8%, var(--xm-card));
+    --xm-ui-red-soft: color-mix(in srgb, var(--xd-error) 8%, var(--xm-card));
+    --xm-ui-orange-soft: color-mix(in srgb, var(--xd-warning) 8%, var(--xm-card));
+    --xm-ui-purple-soft: var(--xm-primary-soft);
+    & .xm-ui-status--neutral { background: var(--xd-panel); color: var(--xm-ink); }
+  }
+
+  & #xm-content {
+    & .xm-ui-scope .xm-ui-stat-card .xm-ui-stat-card__value { color: var(--xm-ink) !important; }
+    & :is(.page .empty, .page .muted) { color: var(--xm-muted); }
+    & :is(.me-page .me-profile, .rg-dates, .rg-calendar, .wc-table tbody th, th:has(.op-buy-note)) {
+      background: var(--xm-card);
+      border-color: var(--xm-line);
+      color: var(--xm-ink);
+    }
+    & .me-page .me-profile { background: var(--xm-card) linear-gradient(115deg, var(--xd-card-wash), var(--xm-card)); }
+    & :is(.me-meta, .me-bio, .rg-dates-ph, .han-paid-meta, .han-paid-meta span) { color: var(--xm-muted); }
+    & :is(.ni-primary, .hr-primary, .hr-dashboard-filters button[aria-pressed="true"], .hr-dashboard-segment button[aria-pressed="true"],
+          .academy-toolbar button:not(.ghost,.secondary), :is(.fb-filters, .fb-actions) .xm-ui-button:not(.xm-ui-button--secondary),
+          :is(.xm-jc-tabs, .xm-jc-sort) .is-on, .han-live-tabs a.is-active) {
+      background: var(--xm-primary);
+      color: var(--xd-action-ink);
+      border-color: var(--xm-primary);
+    }
+    & .wc tbody th { background: var(--xm-card); color: var(--xm-ink); }
+    & :is(.page, .xm-ui-scope) .status.ok { color: var(--xd-success); }
+    & :is(.page, .xm-ui-scope) .status.error { color: var(--xd-error); }
+    & .han-live-tabs a:not(.is-active) { color: var(--xm-ink); background: var(--xd-panel); }
+    & .han-live {
+      color: var(--xm-ink);
+      background: var(--xm-bg);
+      & :is(.han-live-group, .xm-hm-chart, .xm-hm-card, .han-ding-btn) {
+        background: var(--xm-card);
+        color: var(--xm-ink);
+        border-color: var(--xm-line);
+      }
+      & :is(.xm-hm-index-num, .xm-hm-value, .han-live-group h3, .xm-hm-live-filter-lab) { color: var(--xm-ink); }
+      & :is(.xm-hm-card-head, .xm-hm-card-head span, .xm-hm-trend, .xm-hm-yest-now, .han-fee-range, .han-line.is-off, .han-live-group h3 span) { color: var(--xm-muted); }
+      & .han-rank { background: var(--xd-panel); color: var(--xm-ink); }
+      & .han-rank:is(.is-1, .is-2, .is-3) { background: var(--xd-row-hover); color: var(--xm-primary); }
+      & :is(.xm-hm-trend, .han-day-delta).is-down { color: var(--xd-success); }
+      & :is(.xm-hm-trend, .han-day-delta).is-up, & td.is-fee-hot { color: var(--xd-error); }
+      & td.is-fee-cold { color: var(--xd-warning); }
+      & :is(.xm-hm-live-heads, .xm-hm-live-refresh, .han-ding-btn, .han-paid-store) { color: var(--xm-primary); }
+    }
+    & .xm-paid-live {
+      & :is(.xm-hl-value, .xm-hm-live-filter-lab) { color: var(--xm-ink); }
+      & :is(.xm-hl-fee-unit, .xm-hl-fee-slash, .xm-hl-sub, .xm-hl-note) { color: var(--xm-muted); }
+      & :is(.xm-hl-sub .up, .xm-hl-delta.is-up) { color: var(--xd-error); }
+      & :is(.xm-hl-sub .down, .xm-hl-delta.is-down) { color: var(--xd-success); }
+      & .xm-dc-cup:is(.gold,.silver,.bronze) { color: #15110d; }
+    }
+
+    & .bd-app {
+      background: var(--xm-bg);
+      color: var(--xm-ink);
+      & :is(.bd-side, .bd-block, .bd-kpis, .bd-kpi, .bd-stat, .bd-tile, .bd-profile, .bd-top3 article,
+            .bd-pop, .bd-cal, .bd-presets, .bd-chip, .bd-filters input, .bd-filters select, .bd-tools button) {
+        color: var(--xm-ink);
+        border-color: var(--xm-line);
+        background: var(--xm-card);
+      }
+      & :is(.bd-side button, .bd-datepick, .bd-tabs button, .bd-num, .bd-kpi b, .bd-presets button,
+            .bd-cal-head, .bd-cal-head button, .bd-cal-day, .bd-sum, .bd-pager, .bd-detail) { color: var(--xm-ink); }
+      & :is(.bd-mod, .bd-sub, .bd-status, .bd-miss, .bd-kpi span, .bd-kpi em, .bd-stat span, .bd-fields span,
+            .bd-kpi-head span, .bd-cal-week span, .bd-cal-foot, .bd-cal-day.is-out, .bd-cal-day.is-off) { color: var(--xm-muted); }
+      & :is(.bd-linkish, .bd-outline) { color: var(--xm-primary); }
+      & :is(.bd-table th, .bd-table tr.bd-total td) { background: var(--xd-panel); color: var(--xm-ink); }
+      & :is(.bd-side, .bd-presets, .bd-tools, .bd-tabs) button.is-on, & :is(.bd-chip.is-on, .bd-cal-day.is-mid, .bd-annotation-tag) {
+        background: var(--xd-row-hover);
+        color: var(--xm-primary-deep);
+        border-color: var(--xm-primary);
+      }
+      & :is(.bd-banner, .bd-kpi b.is-up, .bd-num.is-up) { color: var(--xd-error); }
+      & :is(.bd-kpi b.is-down, .bd-num.is-down, .bd-num.is-neg) { color: var(--xd-success); }
+      & .bd-num.is-solid { background: color-mix(in srgb, currentColor 8%, var(--xm-card)); }
+      & :is(.bd-primary, .bd-cal-day.is-edge) { background: var(--xm-primary); color: var(--xd-action-ink); }
+    }
+    & .bm-segment button:is([aria-pressed="true"],[aria-selected="true"],.is-on,.active) {
+      background: var(--xm-primary);
+      color: var(--xd-action-ink);
+    }
+    & .xr-report {
+      & :is(.xr-ranges, .xr-segment) button:is([aria-pressed="true"], [aria-selected="true"], .is-on, .active) {
+        color: var(--xd-action-ink);
+        background: var(--xm-primary);
+      }
+      & .xr-message[data-kind="error"] { color: var(--xd-error); }
+    }
+    & .han-rules .han-rules-batch button.is-on { background: var(--xm-primary); color: var(--xd-action-ink); }
+    & .han-rules .han-rules-sync { background: var(--xd-panel); color: var(--xd-warning); }
+    & .han-rules {
+      color: var(--xm-ink);
+      background: var(--xm-bg);
+      & :is(.panel, .han-rules-batch, .han-rules-pager, .han-rules-head) {
+        color: var(--xm-ink);
+        background: var(--xm-card);
+        border-color: var(--xm-line);
+      }
+      & :is(.lead, .han-rules-hint, .han-rules-picked, .han-rules-clock) { color: var(--xm-muted); }
+      & :is(th, .han-rules-run.is-off) { background: var(--xd-panel); color: var(--xm-ink); }
+      & .han-rules-filters { background: var(--xd-panel); border-color: var(--xm-line); }
+      & .han-rules-filters label { color: var(--xm-ink); }
+      & .han-rules-batch :is(label, .han-rules-batch-label) { color: var(--xm-ink); }
+      & .han-rules-batch-status.is-ok { color: var(--xd-success); }
+      & .han-rules-batch-status.is-error { color: var(--xd-error); }
+      & td.han-rules-name { color: var(--xm-ink); }
+      & button:not(.primary,.danger) {
+        color: var(--xm-ink);
+        border-color: var(--xm-line);
+        background: var(--xm-card);
+        &:enabled:hover { background: var(--xd-row-hover); border-color: var(--xm-primary); }
+      }
+    }
+    & .han-goods-stage {
+      & :is(.han-sheet-wrap, .han-sheet-viewport, .han-sheet, .han-sheet-viewbar, .han-thumb-empty) {
+        color: var(--xm-ink);
+        background: var(--xm-card);
+        border-color: var(--xm-line);
+      }
+      & .han-sheet td { border-color: var(--xm-line); }
+      & .han-sheet :is(td.han-store-cell, .han-sheet-hint) { background: var(--xd-row-hover); color: var(--xm-ink); }
+      & :is(.han-thumb-empty span, .han-sheet-viewbar .han-muted) { color: var(--xm-muted); }
+      & :is(th.han-sheet-title, th.han-sheet-col, th.han-sheet-group) {
+        background: var(--xd-panel);
+        color: var(--xm-ink);
+        border-color: var(--xm-line);
+      }
+      /* The sheet assigns pastel group fills inline. */
+      & th.han-sheet-group { background: var(--xd-row-hover) !important; color: var(--xm-ink); }
+    }
+    & .xm-jc {
+      & :is(.xm-jc-row-head, .xm-jc-head h1 em) { background: var(--xd-panel); color: var(--xm-ink); }
+      & :is(.xm-jc-sku, .xm-jc-none, .xm-jc-wait, .xm-jc-wait :is(strong, p), .xm-jc-empty, .lead, .xm-jc-search, .xm-jc-shop-title p, h2 span, article > span, header > p) { color: var(--xm-muted); }
+      & .xm-jc-wh-qty.is-total { color: var(--xm-primary); }
+    }
+  }
+  &:not([data-xd-personal]) #xm-content {
+    & :is(input:not([type="checkbox"],[type="radio"],[type="file"],[type="range"],[type="color"]), textarea, select):not(.rg-dates input) {
+      background-color: var(--xm-card);
+      border-color: var(--xm-line);
+      color: var(--xm-ink);
+    }
+    & :is(input, textarea)::placeholder { color: var(--xm-muted); }
+    & input:is([type=checkbox],[type=radio]) { accent-color: var(--xm-primary); }
+  }
+  & #xm-hm {
+    & .xm-hm-stand-item { background: var(--xm-card); box-shadow: inset 0 0 0 1px var(--xm-line); }
+    & .xm-hm-stand-item.is-1 { background: var(--xd-row-hover); box-shadow: inset 0 0 0 1px var(--xm-primary); }
+    & .xm-hm-avatar { color: var(--xd-action-ink); }
+    & .xm-hm-stand-item.is-1 .xm-hm-avatar { background-color: #f5c564; color: #352109; }
+    & .xm-hm-sort-btns button { color: var(--xm-muted); }
+    & .xm-hm-sort-btns button.is-on { color: var(--xm-primary); }
+    & .xm-hm-drop { background: var(--xm-card); color: var(--xd-error); border-color: currentColor; }
+    & .xm-hm-over-card {
+      --metric-tint: var(--xm-primary);
+      color: var(--xm-ink);
+      background: linear-gradient(130deg, color-mix(in srgb, var(--metric-tint) 12%, var(--xm-card)), var(--xm-card));
+      box-shadow: inset 3px 0 var(--metric-tint), var(--xm-shadow);
+      &.is-green { --metric-tint: var(--xd-success); }
+      &.is-blue { --metric-tint: var(--xd-chart-yesterday); }
+      & small { opacity: 1; color: var(--xm-ink); }
+      &:hover { outline: 1px solid var(--metric-tint); }
+    }
+    /* Keep the original weekly report's column groups and gain/loss semantics. */
+    & .xm-hm-week-team { background: var(--xm-card); border-color: var(--xm-line); color: var(--xm-ink); }
+    & .xm-hm-week-bar button:not(.is-ghost), & .xm-hm-week-head {
+      background: var(--xm-primary);
+      color: var(--xd-action-ink);
+    }
+    & .xm-hm-week-summary { color: var(--xm-ink); background: var(--xd-row-hover); }
+    & .xm-hm-week-sync { color: var(--xm-muted); background: var(--xm-card); }
+    & .xm-hm-week-table {
+      & :is(th,td) { color: var(--xm-ink); background: var(--xm-card); border-color: var(--xm-line); }
+      & th { background: var(--xd-panel); }
+      & :is(.is-id, .is-gmv, .is-ops, .is-fine) { background: var(--xd-row-hover); }
+      & :is(.is-cat, th.is-mtd) { background: color-mix(in srgb, var(--xd-warning) 10%, var(--xm-card)); }
+      & :is(th.is-fee, th.is-feeRate) { color: var(--xd-action-ink); background: var(--xm-primary); }
+      & :is(th.is-profit, th.is-margin, td.is-noclean) { background: color-mix(in srgb, var(--xd-chart-yesterday) 14%, var(--xm-card)); }
+      & :is(td.is-up, td.is-clean) { color: var(--xd-success); background: color-mix(in srgb, currentColor 7%, var(--xm-card)); }
+      & td.is-down { color: var(--xd-error); background: color-mix(in srgb, currentColor 7%, var(--xm-card)); }
+    }
+    & .xm-hm-live-chip:not(.is-on) {
+      color: var(--xm-ink);
+      background: var(--xm-card);
+      border-color: var(--xm-line);
+    }
+    & .xm-hm-table thead th { color: var(--xm-ink); background-color: var(--xd-panel); }
+    & .xm-hm-login-link:not(.is-relogin) { color: var(--xd-error); }
+    & .xm-hm-fee-edit i { color: var(--xm-muted); }
+    & :is(.xm-hm-cup.gold, .xm-hm-cup.silver, .xm-hm-cup.bronze) { color: #15110d; }
+    & :is(.xm-hm-sales-delta.is-down, .xm-hm-trend.is-down, td.is-fee-cold) { color: var(--xd-success); }
+    & :is(.xm-hm-sales-delta.is-up, .xm-hm-trend.is-up, td.is-fee-hot, td.is-fee-warn) { color: var(--xd-error); }
+    & .xm-hm-dashboard-status strong[data-ready] { color: var(--xd-success); background: var(--xm-card); }
+  }
+
+  /* The organization module injects white surfaces after the desktop styles load. */
+  & #xm-content .people-page.org-console {
+    --org-subtle: color-mix(in srgb, var(--xm-ink) 4%, var(--xm-card));
+    --org-info: #365a83;
+    --org-warning: #884b10;
+    & :is(.org-toolbar, .org-dialog, .org-table-wrap, .org-table-foot, .org-table-wrap table) {
+      background: var(--xm-card);
+      color: var(--xm-ink);
+      border-color: var(--xm-line);
+    }
+    & :is(.org-toolbar, .org-chart-card, .org-hero-kpi, .org-dialog) {
+      box-shadow: var(--xm-shadow), inset 0 0 0 1px var(--xm-line);
+    }
+    & .org-search-form {
+      flex: 0 1 380px;
+      flex-wrap: nowrap !important;
+      & input { min-width: 0 !important; flex: 1; background: var(--xm-bg); }
+      & button { flex: none; }
+    }
+    & :is(.org-toolbar, .org-actions, .org-dialog) button.ghost {
+      background: var(--org-subtle);
+      color: var(--xm-ink);
+      border-color: var(--xm-line);
+      &:enabled:hover { border-color: var(--xm-primary); color: var(--xm-primary); }
+    }
+    & .org-actions button.danger {
+      color: var(--xd-error);
+      border-color: color-mix(in srgb, currentColor 40%, transparent);
+      background: color-mix(in srgb, currentColor 7%, var(--xm-card));
+      &:enabled:hover { border-color: currentColor; }
+    }
+    & :is(.org-table-foot, .org-former, .org-empty, .org-locked, .org-toolbar .spacer,
+           .org-chart-head span, .org-chart-legend em, .org-seats-tiles span) { color: var(--xm-muted); }
+    & .org-table-wrap {
+      & th { background: var(--xm-top); color: var(--xm-ink); }
+      & th.org-th-filter.is-on { background: var(--xd-row-hover); }
+      & th.org-th-filter.is-on :is(button, span), & .org-filter-btn:hover, & .org-link { color: var(--xm-primary); }
+      & tr { --org-row: var(--xm-card); }
+      & tr:nth-child(even) { --org-row: var(--org-subtle); }
+      & tr:hover { --org-row: var(--xd-row-hover); }
+      & tr:has(.org-row-check:checked) {
+        --org-row: color-mix(in srgb, var(--xm-primary) 13%, var(--xm-card));
+        & .org-link { color: color-mix(in srgb, var(--xm-primary) 74%, var(--xm-ink)); }
+        & td:first-child { box-shadow: inset 3px 0 var(--xm-primary); }
+      }
+      & tbody tr > td {
+        background: var(--org-row);
+        color: var(--xm-ink);
+        border-color: var(--xm-line);
+        vertical-align: middle;
+      }
+      & td.is-editing :is(input, select) { background: var(--xm-bg); color: var(--xm-ink); border-color: var(--xm-primary); }
+      & .tag-on { color: var(--xd-success); }
+      & .tag-idle { color: var(--org-info); }
+      & .tag-warn { color: var(--org-warning); }
+      & .tag-off { color: var(--xd-error); }
+      & .tag { background: color-mix(in srgb, currentColor 10%, var(--xm-card)); }
+    }
+    & :is(.org-chart-head strong, .org-chart-legend li, .org-chart-legend b) { color: var(--xm-ink); }
+    & .org-donut-label { fill: var(--xm-muted); }
+    & .org-donut-value { fill: var(--xm-ink); }
+    & .org-hero-kpi .org-hero-kpi-ico { background: var(--xd-row-hover); color: var(--xm-primary); }
+
+    & .org-hero-kpi:has(.hint) { padding-bottom: 36px; }
+    & .org-hero-kpi .org-hero-spark { color: var(--xm-primary); bottom: 5px; }
+    /* Use the source swatches for both marks. Zero-count slices can be omitted. */
+    & .org-chart-body {
+      & :is(path[fill="#3b82f6"], path[fill="#60a5fa"], i[style*="#3b82f6"], i[style*="#60a5fa"]) {
+        fill: var(--xm-primary);
+        background: var(--xm-primary) !important;
+      }
+      & :is(path[fill="#38bdf8"], i[style*="#38bdf8"]) {
+        fill: var(--xd-chart-yesterday, var(--xm-muted));
+        background: var(--xd-chart-yesterday, var(--xm-muted)) !important;
+      }
+    }
+    & #org-chart-seats { flex-direction: column; justify-content: center; gap: 12px; }
+    & .org-seats-bar { margin: 0; width: 100%; height: 6px; background: var(--xm-line); }
+    & .org-seats-bar span { background: var(--xd-button-paint); }
+    & .org-seats-tiles article {
+      background: var(--org-subtle);
+      color: var(--xm-primary);
+      &.tone-green { color: var(--xd-success); }
+      &.tone-blue { color: var(--org-info); }
+      &.tone-orange { color: var(--org-warning); }
+    }
+  }
+  /* Both filter menus are attached directly to body. */
+  & .org-filter-pop {
+    color: var(--xm-ink);
+    background: var(--xm-card);
+    border-color: var(--xm-line);
+    box-shadow: 0 8px 24px #0003;
+    & input { accent-color: var(--xm-primary); }
+    & .org-filter-item:hover { background: var(--xd-row-hover); }
+  }
+  &[data-theme="dark"] #xm-content .people-page.org-console {
+    --org-info: #a6c8f3;
+    --org-warning: #f2c17f;
+  }
+}

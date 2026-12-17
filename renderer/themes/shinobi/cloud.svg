@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-16 -46 232 218">
+  <defs>
+    <radialGradient id="silk" cx=".45" cy=".24" r=".5" gradientTransform="translate(.05 .13) scale(.92 .63)">
+      <stop stop-color="#fff7e5" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#fff7e5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crimson" x1=".45" y1="0" x2=".61" y2="1">
+      <stop stop-color="#ff3642"/>
+      <stop offset=".48" stop-color="#df0d25"/>
+      <stop offset="1" stop-color="#af0018"/>
+    </linearGradient>
+    <pattern id="twill" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M0 5 5 0M4 6 6 4" stroke="#936e68" stroke-opacity=".064"/>
+    </pattern>
+    <g id="cloud" stroke="#fff8ec" stroke-linejoin="round" stroke-width="6">
+      <path fill="url(#crimson)" d="M1 59 Q22 88 44 65 Q52 55 61 56 C57 31 77 16 100 21 C114 -9 154 -4 165 23 C215 17 220 103 164 103 C155 129 126 138 108 125 C88 143 56 136 55 111 C26 117 7 96 1 59Z"/>
+      <path stroke="none" fill="#fff8ec" d="M98 20 C80 68 154 71 136 21 C147 63 89 59 102 20Z M164 105 C119 101 149 38 174 76 C152 48 125 94 165 101Z M53 112 C51 77 89 75 90 101 C83 79 56 87 57 112Z"/>
+    </g>
+  </defs><use xlink:href="#cloud" transform="rotate(-9 100 66)"/></svg>

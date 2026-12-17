@@ -1,0 +1,183 @@
+html.xm-native[data-xd-appearance] {
+  --xd-mark-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21S2 15.6 2 8.8C2 3.4 8.5 1.7 12 6c3.5-4.3 10-2.6 10 2.8C22 15.6 12 21 12 21Z'/%3E%3C/svg%3E");
+  --xd-mark-sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c1.9 7.6 4.4 10.1 12 12-7.6 1.9-10.1 4.4-12 12C10.1 16.4 7.6 13.9 0 12 7.6 10.1 10.1 7.6 12 0Z'/%3E%3C/svg%3E");
+  --xd-mark-hood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M2.8 12.4 1.7 4.5a1.5 1.5 0 1 1 2-1.5l5.7 4.1a12 12 0 0 1 5.2 0l5.7-4.1a1.5 1.5 0 1 1 2 1.5l-1.1 7.9a6.9 6.9 0 0 1-2.4 7.8c-3.4 2.7-10.4 2.7-13.6 0a6.9 6.9 0 0 1-2.4-7.8ZM7 13a6 6 0 0 0 10 0c-1.6-.9-3.1-.8-5 0-2-.8-3.4-.9-5 0Z'/%3E%3C/svg%3E");
+  --xd-mark-bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 10C7.4 6.1.8 5.5 1 10.4c.2 5.1 6.1 4.8 9 2.6l-3.5 7 4-1.7 1.5 2.9 1.5-2.9 4 1.7-3.5-7c2.9 2.2 8.8 2.5 9-2.6.2-4.9-6.4-4.3-9-.4a2 2 0 0 0-4 0Z'/%3E%3C/svg%3E");
+  --xd-mark-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.2 2.1A10.8 10.8 0 1 0 22 16.9c-9 3.1-15.5-6.9-7.8-14.8ZM18 2l1.2 3.2L22.5 6l-3.3 1.3L18 11l-1.2-3.7L13.5 6l3.3-.8L18 2Z'/%3E%3C/svg%3E");
+  --xd-mark-hat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M6 12.5 7.2 7a5 5 0 0 1 9.6 0l1.2 5.5c3.3.5 5.5 1.7 5.5 3.1 0 2.4-5.4 4.4-11.5 4.4S.5 18 .5 15.6c0-1.4 2.2-2.6 5.5-3.1Zm1.6-.7-.4 1.7c2.6 1.2 7 1.2 9.6 0l-.4-1.7c-2.8.8-6 .8-8.8 0Z'/%3E%3C/svg%3E");
+  --xd-mark-compass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.7' fill='none' stroke='black' stroke-width='1.35'/%3E%3Cpath d='m12 0 1.6 7.8 5.6-3-3 5.6L24 12l-7.8 1.6 3 5.6-5.6-3L12 24l-1.6-7.8-5.6 3 3-5.6L0 12l7.8-1.6-3-5.6 5.6 3z'/%3E%3C/svg%3E");
+  --xd-mark-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 13c7 1 8.2-9 14.2-8.8 3.9.1 6.3 3.5 5.5 6.8-1.7-2.8-5.9-2.4-6 1.1 0 2.8 5.1 4.2 10.3.7V17c-2.6 1.6-6.1 3.2-9.8 2.1-3.4-1.2-4.9-3.5-6.7-3.2C5 16.2 3.4 18.2 0 18v-5Z'/%3E%3C/svg%3E");
+  --xd-mark-coin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 1 0 22 11 11 0 1 1 0-22Zm0 3a8 8 0 1 0 0 16 8 8 0 1 0 0-16Zm0 2 1.6 4.4L18 12l-4.4 1.6L12 18l-1.6-4.4L6 12l4.4-1.6Z'/%3E%3C/svg%3E");
+
+  & .xd-home-heading::before, & #xm-hm .xm-hm-teams-bar b::before {
+    clip-path: none;
+    mask: var(--xd-emblem) center / contain no-repeat;
+  }
+  & .xd-theme-icon {
+    position: relative;
+    box-shadow: var(--xd-glyph-inset);
+  }
+  & .xd-sidebar .xm-menu-item:not(.xm-menu-child) > .xd-theme-icon::after {
+    content: '';
+    position: absolute;
+    inset: 2px 2px auto auto;
+    width: 7px;
+    height: 7px;
+    background: var(--xd-glyph-accent);
+    mask: var(--xd-glyph-detail) center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  & #xm-hm .xm-hm-chart {
+    --xd-card-emblem: var(--xd-emblem);
+  }
+  & #xm-hm .xm-hm-chart[data-chart="jingmai"] { --xd-card-sticker: var(--xd-pose-sales); }
+  & #xm-hm .xm-hm-chart[data-chart="spend"] {
+    --xd-card-emblem: var(--xd-spend-emblem);
+    --xd-card-sticker: var(--xd-pose-spend);
+  }
+  & #xm-hm .xm-hm-chart:is([data-chart="fee"], [data-unit="rate"]) {
+    --xd-card-emblem: var(--xd-fee-emblem);
+    --xd-card-sticker: var(--xd-pose-fee);
+  }
+  & #xm-hm .xm-hm-chart .xm-hm-card-head > span:first-child::before {
+    clip-path: none;
+    mask: var(--xd-card-emblem) center / contain no-repeat;
+  }
+  & #xm-hm .xm-hm-chart::after {
+    top: 33px;
+    right: 15px;
+    clip-path: none;
+    mask: var(--xd-card-emblem) center / contain no-repeat;
+    opacity: .20;
+    transform: rotate(-13deg);
+  }
+  & #xm-hm .xm-hm-chart:is([data-chart="jingmai"], [data-chart="spend"], [data-chart="fee"], [data-unit="rate"])::after {
+    top: 35px;
+    right: 13px;
+    width: clamp(46px, 6.4vw, 90px);
+    background: var(--xd-card-sticker) center / contain no-repeat;
+    mask: none;
+    opacity: .98;
+    transform: rotate(var(--xd-sticker-tilt));
+    filter: drop-shadow(0 3px 3px var(--xd-mascot-shadow));
+  }
+
+  & #xm-hm .xm-hm-card .xm-hm-card-head > span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  & #xm-hm .xm-hm-card .xm-hm-card-head > span:first-child::before {
+    content: '';
+    flex: 0 0 11px;
+    height: 11px;
+    background: var(--xm-primary);
+    mask: var(--xd-kpi-detail, var(--xd-emblem)) center / contain no-repeat;
+    opacity: .84;
+  }
+  & #xm-hm .xm-hm-card:is([data-card="payAmount"], [data-card="profit"], [data-card="payQty"]) {
+    --xd-kpi-detail: var(--xd-spend-emblem);
+  }
+  & #xm-hm .xm-hm-card:is([data-card="grossMargin"], [data-card="refundRate"], [data-card="refundAmount"]) {
+    --xd-kpi-detail: var(--xd-fee-emblem);
+  }
+
+  & :is(#xm-content, .xm-pane) .wc-overview-intro::after {
+    background-image: var(--xd-mascot-image);
+    inset-inline-end: 6%;
+    width: 28%;
+  }
+  & :is(#xm-content, .xm-pane) .org-console-mark {
+    color: var(--xd-action-ink);
+    background: var(--xm-primary);
+  }
+  & :is(#xm-content, .xm-pane) .org-console-mark > svg { display: none; }
+  & :is(#xm-content, .xm-pane) .org-console-mark::after {
+    content: '';
+    width: 25px;
+    height: 25px;
+    background: currentColor;
+    mask: var(--xd-emblem) center / contain no-repeat;
+  }
+}
+
+html.xm-native[data-xd-appearance="kuromi"] {
+  --xd-emblem: var(--xd-mark-hood);
+  --xd-spend-emblem: var(--xd-mark-bow);
+  --xd-fee-emblem: var(--xd-mark-moon);
+  --xd-glyph-detail: var(--xd-mark-sparkle);
+  --xd-glyph-accent: #b6529c;
+  --xd-glyph-inset: inset 0 0 0 1px #a273cd36;
+  --xd-sticker-tilt: 7deg;
+  & #xm-hm .xm-hm-chart {
+    border-top-color: color-mix(in srgb, var(--xd-metric-edge) 58%, white);
+    box-shadow: inset 0 0 0 2px #ffffff71, 0 4px 0 color-mix(in srgb, var(--xd-metric-edge) 42%, transparent), var(--xm-shadow);
+  }
+}
+html.xm-native[data-xd-appearance="kuromi"][data-theme="dark"] {
+  --xd-glyph-accent: #f6a9e2;
+  & #xm-hm .xm-hm-chart { box-shadow: inset 0 0 0 1px #ffffff29, var(--xm-shadow); }
+}
+
+html.xm-native[data-xd-appearance="one-piece"] {
+  --xd-emblem: var(--xd-mark-hat);
+  --xd-spend-emblem: var(--xd-mark-compass);
+  --xd-fee-emblem: var(--xd-mark-wave);
+  --xd-glyph-detail: var(--xd-mark-coin);
+  --xd-glyph-accent: #d9a74e;
+  --xd-glyph-inset: inset 0 0 0 1px #f5d99545;
+  --xd-sticker-tilt: -7deg;
+  & #xm-hm .xm-hm-chart::before {
+    content: '';
+    position: absolute;
+    inset: auto 12px 4px;
+    height: 1px;
+    border-top: 1px dashed var(--xd-metric-edge);
+    pointer-events: none;
+  }
+}
+
+.xd-click-particle {
+  position: absolute;
+  width: var(--xd-particle-size);
+  height: var(--xd-particle-size);
+  filter: drop-shadow(0 1px 1px var(--xd-particle-shadow));
+}
+.xd-click-particle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--xd-particle-paint);
+  mask: var(--xd-particle-mask) center / contain no-repeat;
+}
+
+[data-xd-appearance="kuromi"] .xd-theme-burst { --xd-particle-shadow: #843aab9e; }
+[data-xd-appearance="one-piece"] .xd-theme-burst { --xd-particle-shadow: #334d759b; }
+.xd-click-particle[data-shape="heart"] {
+  --xd-particle-mask: var(--xd-mark-heart);
+  --xd-particle-paint: linear-gradient(#ffabd9, #f254a8);
+}
+.xd-click-particle[data-shape="star"] {
+  --xd-particle-mask: var(--xd-mark-sparkle);
+  --xd-particle-paint: linear-gradient(#f1c6ff 9%, #9253ea);
+}
+.xd-click-particle[data-shape="compass"] {
+  --xd-particle-mask: var(--xd-mark-compass);
+  --xd-particle-paint: linear-gradient(125deg, #ffe9a0, #df9125);
+}
+.xd-click-particle[data-shape="wave"] {
+  --xd-particle-mask: var(--xd-mark-wave);
+  --xd-particle-paint: linear-gradient(#b5edff, #2d8fee 68%, #1561b1);
+}
+.xd-click-particle[data-shape="coin"] {
+  --xd-particle-mask: var(--xd-mark-coin);
+  --xd-particle-paint: linear-gradient(#ffeac1, #d99b19);
+}
+
+@media (max-width: 1050px) {
+  html.xm-native[data-xd-appearance] #xm-hm .xm-hm-chart:is([data-chart="jingmai"], [data-chart="spend"], [data-chart="fee"], [data-unit="rate"])::after {
+    right: 8px;
+    width: clamp(36px, 5.4vw, 55px);
+  }
+}

@@ -1,0 +1,186 @@
+html:has(#xd-theme-center[open]) .xd-controls .xd-appearance-toggle,
+.xd-controls .xd-appearance-toggle:hover {
+  color: var(--xd-focus);
+  background: var(--xd-hover);
+}
+
+/* The website continues to select its light/dark styles with data-theme. */
+html.xm-native[data-xd-appearance="one-piece"] {
+  --xm-bg: #f4f1e8;
+  --xm-card: #fffdfa;
+  --xm-top: #fffcf4;
+  --xm-ink: #24384d;
+  --xm-muted: #515f6a;
+  --xm-line: #ddd5bf;
+  --xm-primary: #1b5b86;
+  --xm-primary-soft: #dfeef5;
+  --xm-primary-deep: #163d60;
+  --xm-shadow: 0 2px 0 #cbb99450, 0 8px 17px #1d3c550c;
+  --xd-rail: #18364f;
+  --xd-rail-line: #436481;
+  --xd-rail-ink: #fff1c9;
+  --xd-rail-muted: #dfe5e8;
+  --xd-rail-hover: #284d68;
+  --xd-rail-selected: #f0cb79;
+  --xd-rail-accent: #14304a;
+  --xd-radius: 12px;
+  --xd-panel: #ece4cf;
+  --xd-card-wash: #fff0d6;
+  --xd-chart-yesterday: #667789;
+  --xd-chart-today: #2171a0;
+  --xd-action-ink: #fff;
+}
+
+html.xm-native[data-xd-appearance="kuromi"] {
+  --xm-bg: #f8f1ff;
+  --xm-card: #fffcff;
+  --xm-top: #fcf6ff;
+  --xm-ink: #332647;
+  --xm-muted: #645373;
+  --xm-line: #ead9f4;
+  --xm-primary: #7441ad;
+  --xm-primary-soft: #efe1ff;
+  --xm-primary-deep: #592b8f;
+  --xm-shadow: 0 2px 0 #eacdf63f, 0 9px 18px #5d328612;
+  --xd-rail: #f1e4fb;
+  --xd-rail-line: #e0c9f3;
+  --xd-rail-ink: #372738;
+  --xd-rail-muted: #4a355b;
+  --xd-rail-hover: #eadef9;
+  --xd-rail-selected: #ead4ff;
+  --xd-rail-accent: #59268a;
+  --xd-radius: 22px;
+  --xd-panel: #efe3f8;
+  --xd-card-wash: #f2e6ff;
+  --xd-chart-yesterday: #7f72a8;
+  --xd-chart-today: #8a46bf;
+  --xd-action-ink: #fff;
+}
+
+html.xm-native[data-xd-appearance="one-piece"][data-theme="dark"] {
+  --xm-bg: #172738;
+  --xm-card: #213348;
+  --xm-top: #192d40;
+  --xm-ink: #f3f2e8;
+  --xm-muted: #c2cbd6;
+  --xm-line: #3a4e64;
+  --xm-primary: #f3cd79;
+  --xm-primary-soft: #31465f;
+  --xm-primary-deep: #ffe1a3;
+  --xm-shadow: 0 4px 14px #09132150;
+  --xd-rail: #122539;
+  --xd-rail-line: #466277;
+  --xd-panel: #273c53;
+  --xd-card-wash: #2d4861;
+  --xd-chart-yesterday: #a6bdd4;
+  --xd-chart-today: #7ccdee;
+  --xd-action-ink: #1b2d43;
+}
+
+html.xm-native[data-xd-appearance="kuromi"][data-theme="dark"] {
+  --xm-bg: #261e33;
+  --xm-card: #322740;
+  --xm-top: #2b2239;
+  --xm-ink: #fcf0ff;
+  --xm-muted: #d4c2df;
+  --xm-line: #514064;
+  --xm-primary: #dbb4ff;
+  --xm-primary-soft: #4b3761;
+  --xm-primary-deep: #edd0ff;
+  --xm-shadow: 0 4px 14px #1b10254c;
+  --xd-rail: #261d33;
+  --xd-rail-line: #514064;
+  --xd-rail-ink: #f3e2ff;
+  --xd-rail-muted: #e0cde7;
+  --xd-rail-hover: #3d2d51;
+  --xd-rail-selected: #583f73;
+  --xd-rail-accent: #f3d6ff;
+  --xd-panel: #30253f;
+  --xd-card-wash: #4c375b;
+  --xd-chart-yesterday: #c6acea;
+  --xd-chart-today: #ffc1e1;
+  --xd-action-ink: #321e41;
+}
+
+html.xm-native[data-xd-appearance] {
+  --xm-sider: var(--xd-rail);
+  --xm-hover: var(--xm-primary-soft);
+  --login-bg: var(--xm-bg);
+  --login-card: var(--xm-card);
+  --login-field: var(--xm-bg);
+  --login-ink: var(--xm-ink);
+  --login-muted: var(--xm-muted);
+  --login-line: var(--xm-line);
+  --login-accent: var(--xm-primary);
+  --login-accent-ink: var(--xd-action-ink);
+
+  & .xd-sidebar {
+    --xd-sidebar: var(--xd-rail);
+    --xd-line: var(--xd-rail-line);
+    --xd-ink: var(--xd-rail-ink);
+    --xd-muted: var(--xd-rail-muted);
+    --xd-focus: var(--xd-rail-accent);
+    --xd-hover: var(--xd-rail-hover);
+    --xd-selected: var(--xd-rail-selected);
+  }
+
+  & .xd-sidebar :is(.xm-menu-item, .xm-submenu:popover-open),
+  & :is(.xm-tab, .xm-hm-card, .xm-hm-chart, .xm-hm-team, .xm-hm-cal) {
+    border-radius: var(--xd-radius);
+  }
+
+  & .xd-sidebar .xm-menu .xm-menu-item:is(.is-active, [aria-current="page"], .xm-menu-group.is-current > .xm-menu-parent) {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--xd-focus) 32%, transparent);
+  }
+
+  & .xm-tab { color: var(--xm-muted); background: var(--xm-bg); }
+  & .xm-tab.is-active { color: var(--xm-primary); background: var(--xm-primary-soft); }
+  & .xm-notice-bar { background: var(--xm-primary-soft); border-color: var(--xm-line); }
+  & #xm-hm.is-live2:has(.xm-hm-live-dashboard) { background: var(--xm-bg); }
+  & :is(.xm-hm-kpis-shell, .xm-hm-team) {
+    background: linear-gradient(155deg, var(--xd-panel), var(--xm-bg));
+    border: 1px solid var(--xm-line);
+    border-radius: calc(var(--xd-radius) + 4px);
+  }
+
+  & .xm-hm-chart {
+    background: linear-gradient(145deg, var(--xd-card-wash), var(--xm-card) 66%);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & :is(.xm-hm-dates, .xm-hm-cal, .xm-hm-teams .xm-hm-panel) {
+    background: var(--xm-card);
+    color: var(--xm-ink);
+    border-color: var(--xm-line);
+  }
+  & .xm-hm-cal :is(.xm-hm-cal-caption, .xm-hm-cal-nav button, .xm-hm-cal-grid button:not(.is-other, .is-off, :disabled)) { color: var(--xm-ink); }
+  & :is(.xm-hm-dates-ico, .xm-hm-dates-clear, .xm-hm-cal-week, .xm-hm-cal-hint, .xm-hm-line-sub) { color: var(--xm-muted); }
+  & .xm-hm-cal .xm-hm-cal-grid button.is-in { background: var(--xm-primary-soft); }
+  & .xm-hm-cal .xm-hm-cal-grid button.is-today { color: var(--xm-primary); }
+  & :is(.xm-hm-ranges button.is-on, .xm-hm-cal .xm-hm-cal-grid button:is(.is-start, .is-end)) {
+    background: var(--xm-primary);
+    color: var(--xd-action-ink);
+  }
+  & .xm-hm-live .xm-hm-table tbody tr.is-picked td { background: var(--xm-primary-soft); }
+  & .xm-hm-line polyline[stroke="#91caff"] { stroke: var(--xd-chart-yesterday); }
+  & .xm-hm-line polyline[stroke="#ffa39e"] { stroke: var(--xd-chart-today); }
+  & .xm-hm-line text[fill="#8c8c8c"] { fill: var(--xm-muted); }
+  & :is(.xm-hm-legs, .xm-hm-line-tip) i.is-yest { background: var(--xd-chart-yesterday); }
+  & :is(.xm-hm-legs, .xm-hm-line-tip) i.is-today { background: var(--xd-chart-today); }
+  & .xm-hm-line-tip { background: var(--xm-card); color: var(--xm-ink); box-shadow: var(--xm-shadow); border: 1px solid var(--xm-line); }
+  & #xm-hm-live .xm-hm-live-dashboard {
+    --live-paper: var(--xm-card);
+    --live-soft: var(--xm-primary-soft);
+    --live-line: var(--xm-line);
+    --live-ink: var(--xm-ink);
+    --live-muted: var(--xm-muted);
+    --live-accent: var(--xm-primary);
+    --live-today: var(--xd-chart-today);
+    --live-yesterday: var(--xd-chart-yesterday);
+  }
+}
+
+html.xm-native[data-xd-appearance][data-theme="dark"] {
+  & .xm-hm-trend.is-up { color: #ff9c9a; }
+  & .xm-hm-trend.is-down { color: #9bd19d; }
+}

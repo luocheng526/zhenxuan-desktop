@@ -1,0 +1,11 @@
+node_modules/
+dist/
+release-notes.json
+.env*
+*.log
+*.p12
+*.pfx
+*.key
+*.pem
+*.dpapi
+.DS_Store
