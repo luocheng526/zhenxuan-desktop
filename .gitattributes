@@ -1,0 +1,2 @@
+mac/release-public-key.txt text eol=lf
+.github/workflows/*.yml text eol=lf
