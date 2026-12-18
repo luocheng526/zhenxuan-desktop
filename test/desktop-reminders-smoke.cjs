@@ -24,6 +24,13 @@ let update;
 let updateState = {status:'idle',currentVersion:'0.2.10',supported:true};
 let publishedRelease;
 let downloads = 0;
+let checks = 0, clock = 0, scheduled;
+const scheduler = require('../update-schedule.cjs');
+const createSchedule = scheduler.updateSchedule;
+scheduler.updateSchedule = opts => {
+  scheduled = createSchedule({ ...opts, now: () => clock });
+  return scheduled;
+};
 let replacementCount = 0;
 
 const api = require.resolve('../update-service.cjs');
@@ -37,6 +44,7 @@ require.cache[api].exports.UpdateService = class {
     };
   }
   check() {
+    checks++;
     if (publishedRelease && publishedRelease.version !== updateState.update?.version) {
       update({status:'available',update:publishedRelease,progress:0});
     }
@@ -71,19 +79,8 @@ require.cache[macUpdate].exports.prepareMacUpdate = async args => {
   app.quit();
 };
 
-const manifest = path.join(scratch, 'desktop-update.json.js');
-const writeManifest = (file, version) => fs.writeFileSync(file, JSON.stringify({ schema: 1, version }));
-writeManifest(manifest, '0.2.10');
-let releaseConnected = false;
-const releaseEvents = import('./fixture.mjs')
-  .then(({createDesktopReleaseEvents}) => createDesktopReleaseEvents(manifest));
 const server = http.createServer(async (req, res) => {
-  if (req.url === '/api/desktop/release-events') {
-    const handler = await releaseEvents;
-    handler(req, res);
-    releaseConnected = true;
-    return;
-  }
+  assert.notEqual(req.url, '/api/desktop/release-events');
   // Store reminder polls must not reset the mock session or count as navigation.
   if (req.url === '/api/stores/same-products/price-reminders/desktop' ||
       req.url === '/api/stores/rebate-inactivity/desktop') {
@@ -172,40 +169,36 @@ server.listen(0, '127.0.0.1', async () => {
     assert.equal(bounds.y + bounds.height, area.y + area.height - 16);
     main.close();
     await waitFor(() => !main.isVisible(), 'workspace closes to background');
-    await waitFor(() => releaseConnected, 'release stream connected');
+    await waitFor(() => checks === 1, 'one check after login');
     assert.equal(downloads, 0);
     function publish(version) {
       const revision = Number(version.split('.').at(-1));
       const recentVersions = Array.from({ length: 10 }, (_, index) => '0.2.' + (revision - index));
       publishedRelease = { version, recentVersions, notes: ['版本说明'] };
-      writeManifest(manifest + '.next', version);
-      fs.renameSync(manifest + '.next', manifest);
     }
     const findUpdateWindow = () => BrowserWindow.getAllWindows().find(w =>
       w.getTitle() === '甄选未来 · 版本更新' && w.isVisible());
     const findReleaseReminder = () => BrowserWindow.getAllWindows().find(w =>
       w.getTitle() === '甄选未来 · 更新提醒' && w.isVisible());
     publish('0.2.19');
-    await waitFor(() => downloads === 1, 'nine releases behind downloads in the background');
-    update({ status:'ready', progress:100 });
-    assert.equal(findReleaseReminder(), undefined);
-    main.show();
-    await main.webContents.executeJavaScript("document.querySelector('#xd-update-entry').click()");
-    const manualPanel = await waitFor(findUpdateWindow, 'toolbar opens updates nine releases behind');
-    const manualReady = () => manualPanel.webContents.executeJavaScript(
-      "document.querySelector('#next-version').textContent === 'v0.2.19' && document.querySelector('#primary').textContent === '更新并重启'");
-    await waitFor(manualReady, 'manual update is ready to install');
-    manualPanel.close();
-    main.close();
+    await scheduled.tick();
+    assert.equal(checks,1);
+    assert.equal(downloads,0);
+    assert.equal(findReleaseReminder(),undefined);
     publish('0.2.20');
-    const publishedAt = Date.now();
-    await waitFor(() => downloads === 2, 'download triggered by tenth release');
-    const releasePopup = await waitFor(findReleaseReminder, 'separate update alert after ten releases');
-    const releaseTitle = () => releasePopup.webContents.executeJavaScript("document.querySelector('h1').textContent");
-    await waitFor(async () => await releaseTitle() === '发现新版', 'immediate publication alert');
-    assert.ok(Date.now() - publishedAt < 5000, 'Release alert arrives before a polling interval');
-    assert.equal(downloads,2);
+    clock = 12 * 60 * 60 * 1000;
+    await scheduled.tick();
+    await waitFor(() => downloads === 1, 'one idle download for the latest version');
     assert.equal(updateState.status,'downloading');
+    assert.equal(findReleaseReminder(),undefined);
+    clock *= 2;
+    await scheduled.tick();
+    assert.equal(checks,2);
+    assert.equal(downloads,1);
+    update({ status:'ready', progress:100 });
+    const releasePopup = await waitFor(findReleaseReminder, 'verified desktop update notification');
+    const releaseTitle = () => releasePopup.webContents.executeJavaScript("document.querySelector('h1').textContent");
+    await waitFor(async () => await releaseTitle() === '新版已就绪', 'ready alert');
     const alertBounds = releasePopup.getBounds();
     assert.ok(alertBounds.y + alertBounds.height < popup.getBounds().y);
     assert.equal(popup.isVisible(), true);
@@ -234,7 +227,9 @@ server.listen(0, '127.0.0.1', async () => {
     assert.equal(releasePopup.isVisible(), false);
     update({ status:'ready', phase:undefined, message:'' });
     assert.equal(releasePopup.isVisible(), false);
-    await main.webContents.executeJavaScript('window.XmDesktop.updates.open()');
+    main.show();
+    await main.webContents.executeJavaScript("document.querySelector('#xd-update-entry').click()");
+    await waitFor(findUpdateWindow, 'manual toolbar opens the update window');
     const versionWindow = await waitFor(() => BrowserWindow.getAllWindows().find(w => w.getTitle() === '甄选未来 · 版本更新' && w.isVisible()), 'independent version window');
     const versionUI = () => versionWindow.webContents.executeJavaScript(`({
       title:document.querySelector('h1').textContent, version:document.querySelector('#next-version').textContent,
