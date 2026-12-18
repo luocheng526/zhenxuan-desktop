@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld('XmDesktop', Object.freeze({
   platform: environment.platform,
   version: environment.version,
   companyUpdates: true,
+  independentUpdates: true,
   nativeMacUpdates: environment.nativeMacUpdates === true,
   showPublishedNotice: () => ipcRenderer.send('xm:window', 'show-published-notice'),
   minimize: () => ipcRenderer.send('xm:window', 'minimize'),

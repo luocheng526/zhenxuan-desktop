@@ -7,8 +7,8 @@ const { startReplacement } = require('./portable-update.cjs');
 const { prepareMacUpdate } = require('./mac-update.cjs');
 const { companyFetch } = require('./company-updates.cjs');
 const { createUpdateFetch } = require('./update-network.cjs');
-const { FEED_URL, MAC_CHANNEL_URL, newerVersion } = require('./update-policy.cjs');
-const { subscribeToReleases } = require('./release-events.cjs');
+const { FEED_URL, MAC_CHANNEL_URL } = require('./update-policy.cjs');
+const { updateSchedule } = require('./update-schedule.cjs');
 const { Reminders, majorReminderBounds, reminderBounds, updateNotice } = require('./reminders.cjs');
 const { themeAssets, validPaint } = require('./theme-catalog.cjs');
 const { monitorWorkspace } = require('./workspace-recovery.cjs');
@@ -31,7 +31,7 @@ if (smoke) {
   app.setPath('userData', smoke.userData);
   app.commandLine.appendSwitch('remote-debugging-port', String(smoke.debugPort));
 }
-let mainWindow, updater, releaseEvents, macUpdateTimer, replacementJob, confirmingUpdate = false;
+let mainWindow, updater, schedule, updateTimer, replacementJob, confirmingUpdate = false;
 let mainWindowIsLogin = false;
 let reminders, updateWindow, tray, quitting = false;
 let workNavigation = 0;
@@ -184,8 +184,7 @@ function setupReminders() {
   });
   powerMonitor.on('resume', () => {
     reminders.poll();
-    releaseEvents?.reconnect();
-    if (mac) void checkAndPrepareUpdate(true);
+    void schedule?.tick();
   });
   screen.on('display-metrics-changed', repositionReminder);
   screen.on('display-added', repositionReminder);
@@ -315,24 +314,7 @@ function openUpdates() {
   });
   const options = supportsReminders ? { query: { chrome: mac ? 'mac' : 'overlay' } } : undefined;
   panel.loadFile(path.join(__dirname, 'renderer', 'update-window.html'), options).catch(console.error);
-  if (['idle','current'].includes(updater.snapshot().status)) void checkAndPrepareUpdate();
-}
-
-async function checkAndPrepareUpdate(force = false) {
-  if (!updater || quitting || confirmingUpdate) return updater?.snapshot();
-  const state = await updater.check(force);
-  if (!quitting && state.status === 'available' && !state.message) void updater.download();
-  return updater.snapshot();
-}
-
-async function onReleasePublished(version) {
-  // A manual check already in flight may have started before this release.
-  if (updater.checking) await updater.checking;
-  const state = updater.snapshot();
-  const expected = newerVersion(version, state.currentVersion) ? version : null;
-  if ((state.update?.version ?? null) === expected) return true;
-  const latest = await checkAndPrepareUpdate(true);
-  return (latest.update?.version ?? null) === expected;
+  if (updater.snapshot().status === 'idle') void schedule?.tick(true);
 }
 
 function setupUpdates() {
@@ -353,7 +335,7 @@ function setupUpdates() {
     installer:installedWindows, mac, baseFile,
     cacheDir, fetch:fetchUpdate, fetchFallback:fallback,
     onState:state=>{
-      const notice = updateWindow ? null : updateNotice(state);
+      const notice = updateWindow || !['ready','error'].includes(state.status) ? null : updateNotice(state);
       if (notice && !quitting) reminders?.offer(notice);
       else reminders?.clearRelease();
       const contents=mainWindow?.webContents;
@@ -370,30 +352,25 @@ function setupUpdates() {
     fs.rmSync(path.join(cacheDir,'last-result.json'), { force: true });
   } catch {}
   if (updater.snapshot().supported) {
-    if (!smoke) website.cookies.on('changed', (_event, cookie, _cause, removed) => {
-      if (cookie.name !== 'mk_sid' || cookie.domain?.replace(/^\./, '') !== new URL(origin).hostname) return;
-      if (removed) {
-        updater.pause();
-        updater.feedTag = null;
-      } else {
-        void (async () => {
-          await updater.checking;
-          await updater.pending;
-          const state = await checkAndPrepareUpdate(true);
-          if (state?.status === 'error' && state.phase === 'download' && state.update) void updater.download();
-        })().catch(() => {});
-      }
+    schedule = updateSchedule({ updater, smoke: Boolean(smoke),
+      blocked: () => quitting || confirmingUpdate,
+      idle: () => !updateWindow && (!mainWindow?.isVisible() || powerMonitor.getSystemIdleTime() >= 60)
     });
-    releaseEvents = subscribeToReleases({
-      origin: app.isPackaged && !smoke ? undefined : origin,
-      fetch: createUpdateFetch(net),
-      onRelease: onReleasePublished,
+    // Cookie renewal emits removed + added. Read the settled session so a
+    // refresh cannot cancel a transfer or defeat the check interval.
+    let change = 0;
+    const syncLogin = async () => {
+      const request = ++change;
+      const loggedIn = smoke || (await website.cookies.get({ url: origin, name: 'mk_sid' })).some(c => c.value);
+      if (request === change && !quitting) await schedule.session(Boolean(loggedIn));
+    };
+    if (!smoke) website.cookies.on('changed', (_event, cookie) => {
+      if (cookie.name === 'mk_sid' && cookie.domain?.replace(/^\./, '') === new URL(origin).hostname)
+        void syncLogin().catch(() => {});
     });
-    if (mac) {
-      void checkAndPrepareUpdate();
-      macUpdateTimer = setInterval(() => void checkAndPrepareUpdate(), 15_000);
-      macUpdateTimer.unref();
-    }
+    void syncLogin().catch(() => {});
+    updateTimer = setInterval(() => void schedule.tick(), 60000);
+    updateTimer.unref();
   }
 }
 
@@ -446,7 +423,7 @@ ipcMain.handle('xm:update',async(event,action)=>{
   if (action === 'open') { openUpdates(); return updater.snapshot(); }
   if (!local) throw new Error('Update control must originate from the version window');
   if (action === 'close') { updateWindow.close(); return updater.snapshot(); }
-  if(action==='check') return checkAndPrepareUpdate(true);
+  if(action==='check') return schedule?.tick(true) ?? updater.snapshot();
   if(action==='download') return updater.download();
   if(action==='cancel') return updater.cancel();
   if(action!=='install' || confirmingUpdate || updater.state.status!=='ready') return updater.snapshot();
@@ -571,4 +548,4 @@ ipcMain.on('xm:window', (event, action) => {
 app.on('activate', openMain);
 app.on('window-all-closed', () => { if (!supportsReminders) app.quit(); });
 app.on('before-quit', () => { quitting = true; updater?.pause(); });
-app.on('will-quit', () => { clearInterval(macUpdateTimer); reminders?.stop(); releaseEvents?.stop(); });
+app.on('will-quit', () => { clearInterval(updateTimer); reminders?.stop(); });

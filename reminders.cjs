@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { hasMissedReleaseThreshold } = require('./update-policy.cjs');
+const { hasMissedReleaseThreshold, newerVersion } = require('./update-policy.cjs');
 
 const BASE = '/api/work/center';
 const PRICE_NOTICE_FEED = '/api/stores/same-products/price-reminders/desktop';
@@ -355,7 +355,8 @@ class Reminders {
 function updateNotice(state) {
   const version = state.update?.version;
   if (!version || !['available', 'downloading', 'ready', 'error'].includes(state.status) ||
-      !hasMissedReleaseThreshold(state.currentVersion, state.update)) return null;
+      (!(state.status === 'ready' && newerVersion(version, state.currentVersion)) &&
+       !hasMissedReleaseThreshold(state.currentVersion, state.update))) return null;
   const title = state.status === 'error' ? '更新未完成' : state.status === 'ready' ? '新版已就绪' : '发现新版';
   // Acknowledging the reminder applies until the installed version changes.
   return { key: 'update:behind:' + state.currentVersion, category: '软件更新',

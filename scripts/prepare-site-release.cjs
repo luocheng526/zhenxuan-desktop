@@ -10,8 +10,8 @@ const packageFile = path.join(root, 'package.json');
 const packageInfo = JSON.parse(fs.readFileSync(packageFile, 'utf8'));
 packageInfo.version = version;
 const defaultNotes = [
-  '版本发布中心已发布新版本。安装后可继续使用甄选未来。',
-  '连续落后 10 个桌面版发布版本时，App 会自动提醒。也可以随时点击右上角「App 更新」。',
+  '日常业务页面在线更新，不再随每次网站发布下载安装包。',
+  '客户端在空闲时准备更新，请保存工作后再确认重启安装。',
 ];
 const notes = defaultNotes;
 fs.writeFileSync(packageFile, JSON.stringify(packageInfo, null, 2) + '\n');
