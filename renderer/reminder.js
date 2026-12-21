@@ -6,8 +6,28 @@ const todayButton = document.querySelector('[data-action="today"]');
 const card = document.querySelector('main');
 const yuan = new Intl.NumberFormat('zh-CN', { style: 'currency', currency: 'CNY' });
 const shortDate = value => value.slice(5).replace('-', '月') + '日';
+const captureTime = new Intl.DateTimeFormat('zh-CN', {
+  timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+});
+
+function showQuote(container, quote) {
+  const identity = document.createElement('span');
+  const shop = document.createElement('span');
+  shop.textContent = shop.title = quote.shop;
+  identity.append(shop, 'SKU ' + quote.sku);
+  const prices = document.createElement('strong');
+  prices.textContent = quote.priceText;
+  const time = document.createElement('time');
+  time.dateTime = new Date(quote.capturedAt).toISOString();
+  time.title = '北京时间';
+  time.textContent = '采集时间 ' + captureTime.format(quote.capturedAt) +
+    (quote.usedHistory ? ' · 沿用早前报价' : '');
+  container.replaceChildren(identity, prices, time);
+}
+
 let visibleKey;
-window.desktopReminder.onNotice(({ key, title, text, category, priority, count, button, update, version, today, animate, rebateAlert }) => {
+window.desktopReminder.onNotice(({ key, title, text, category, priority, count, button, update, version, today, animate, rebateAlert, quote }) => {
   if (visibleKey !== key) byId('status').textContent = '';
   visibleKey = key;
   card.classList.toggle('opens-product', category === '改价提醒');
@@ -19,8 +39,11 @@ window.desktopReminder.onNotice(({ key, title, text, category, priority, count, 
   byId('priority').textContent = taskPriority || '';
   byId('priority').hidden = !taskPriority;
   byId('dismiss-update').hidden = !update;
-  byId('text').textContent = text;
-  byId('text').hidden = !text;
+  const message = byId('text');
+  message.classList.toggle('price-quote', Boolean(quote));
+  if (quote) showQuote(message, quote);
+  else message.textContent = text;
+  message.hidden = !quote && !text;
   byId('version').hidden = !version;
   byId('version').textContent = version ? 'v' + version : '';
   byId('category').textContent = category;

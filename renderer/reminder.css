@@ -326,6 +326,20 @@ button.quiet:hover:not(:disabled), footer [data-action="later"]:hover:not(:disab
   footer button { padding-inline: 5px; }
 }
 .opens-product .heading, .opens-product #text { cursor: pointer; }
+#text.price-quote {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.price-quote > span { display: flex; gap: 8px; }
+.price-quote > span > span { overflow: hidden; text-overflow: ellipsis; }
+.price-quote > span > span:empty { display: none; }
+.price-quote strong { color: var(--aux-ink, #f5f8ff); font-size: 13px; }
+.price-quote time { color: var(--accent-text); }
 
 [data-kind="major"] { background: #2a1117; }
 

@@ -54,7 +54,11 @@ function priceNotice(raw, origin) {
   const url = new URL('/stores', origin);
   url.search = new URLSearchParams({ group, sku }).toString();
   url.hash = 'same-product';
-  return { key: 'price:' + id, id, priceReminder: true, url: url.href,
+  const { shop, priceText, capturedAt, usedHistory } = raw.quote || {};
+  const quote = Number.isSafeInteger(capturedAt) && capturedAt > 0 && capturedAt <= 8640000000000000 &&
+    cleanText(priceText, 100) ? { sku, shop: cleanText(shop, 120), priceText: cleanText(priceText, 100),
+      capturedAt, usedHistory: usedHistory === true } : undefined;
+  return { key: 'price:' + id, id, priceReminder: true, url: url.href, quote,
     title: '商品需要改价', text: cleanText(raw.text, 300), category: '改价提醒', button: '去处理' };
 }
 
