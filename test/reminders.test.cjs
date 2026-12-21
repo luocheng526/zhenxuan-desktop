@@ -85,6 +85,18 @@ test('opens and acknowledges a price reminder even without Work Center message p
   });
   await reminders.poll();
   assert.equal(current.category, '改价提醒');
+  assert.equal(current.quote, undefined);
+  price.quote = { shop: '测试店', priceText: price.text, capturedAt: Date.parse('2026-12-21T10:00:01+08:00'), usedHistory: true };
+  await reminders.poll();
+  assert.deepEqual(current.quote, { ...price.quote, sku: price.sku });
+  price.quote.capturedAt += 10800000;
+  price.quote.usedHistory = false;
+  await reminders.poll();
+  assert.deepEqual(current.quote, { ...price.quote, sku: price.sku });
+  price.quote.capturedAt = null;
+  await reminders.poll();
+  assert.equal(current.quote, undefined);
+  assert.equal(current.text, price.text);
   assert.equal(current.url, origin + '/stores?group=' + price.groupId + '&sku=' + price.sku + '#same-product');
   assert.equal(reminders.act(current.key, 'open').id, price.id);
   await reminders.poll();
