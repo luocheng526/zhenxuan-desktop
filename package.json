@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "electron .",
     "test": "node --test test/*.test.cjs",
-    "pack:win": "node scripts/pack-win.cjs",
+    "pack:win": "pnpm --dir jd-reports install --frozen-lockfile --ignore-scripts --node-linker=hoisted && node scripts/pack-win.cjs",
     "pack:mac": "node scripts/pack-sparkle.cjs"
   },
   "devDependencies": {
@@ -29,6 +29,10 @@
     ],
     "artifactName": "ZhenxuanFuture-${version}-${os}-${arch}.${ext}",
     "win": {
+      "extraResources": [
+        { "from": "jd-reports", "to": "jd-reports", "filter": ["**/*.cjs", "package.json", "!node_modules/**/*"] },
+        { "from": "jd-reports/node_modules", "to": "jd-reports/node_modules", "filter": ["*/**/*.js", "*/package.json", "*/LICENSE*", "classic-level/prebuilds/win32-x64/classic-level.node", "!.*/**/*"] }
+      ],
       "target": "portable",
       "executableName": "ZhenxuanFuture",
       "icon": "assets/icon.ico"

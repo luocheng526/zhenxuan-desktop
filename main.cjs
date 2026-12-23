@@ -34,6 +34,7 @@ if (smoke) {
 let mainWindow, updater, schedule, updateTimer, replacementJob, confirmingUpdate = false;
 let mainWindowIsLogin = false;
 let reminders, updateWindow, tray, quitting = false;
+let jdSync;
 let workNavigation = 0;
 let workspaceAssets;
 let savedAppearance;
@@ -157,6 +158,7 @@ function setupReminders() {
   const refreshMenu = () => tray.setContextMenu(Menu.buildFromTemplate([
     { label: '打开甄选未来', click: openMain },
     { label: 'App 版本更新', click: openUpdates },
+    ...(jdSync?.menu() || []),
     { label: mac ? '随 macOS 登录启动' : '随 Windows 登录启动', type: 'checkbox', enabled: canSetLoginItem,
       checked: canSetLoginItem && app.getLoginItemSettings(loginItemOptions).openAtLogin,
       click: ({ checked }) => { setLoginItem(checked); refreshMenu(); } },
@@ -173,6 +175,25 @@ function setupReminders() {
   refreshMenu();
 
   const website = session.fromPartition(partition);
+  if (installedWindows || (windows && app.isPackaged && portablePath)) {
+    const {createSync, prefs} = require('./jd-sync.cjs');
+    jdSync = createSync({
+      settings: prefs(app.getPath('userData')),
+      request: (url, options) => website.fetch(url, options),
+      changed: () => { if (!quitting && !tray.isDestroyed()) refreshMenu(); },
+      async confirm({name, account}) {
+        if (!mainWindow?.isVisible() || mainWindow.isMinimized()) return null;
+        const {response} = await dialog.showMessageBox(mainWindow, {
+          type: 'question', title: '甄选未来 · 京东广告回传',
+          message: '为「' + name + '」开启自动回传？',
+          detail: account + '，开启后，甄选未来将在你登录期间每 5 分钟只读同步该店工作台的经营指标、余额、广告账户、分组、计划、创意和商品报表（含历史数据）到公司服务器。仅指定管理账号可查看。最小化到托盘后仍会同步，可在托盘菜单暂停，退出账号或客户端即停止。',
+          buttons: ['开启自动回传', '暂不开启'], defaultId: 0, cancelId: 1
+        });
+        return response === 0;
+      }
+    });
+    void jdSync.run();
+  }
   reminders = new Reminders({
     origin, filename: path.join(app.getPath('userData'), 'reminder-actions.json'),
     fetch: (url, options) => website.fetch(url, options),
@@ -180,9 +201,13 @@ function setupReminders() {
     onChange: syncReminderWindows,
   });
   website.cookies.on('changed', (_event, cookie) => {
-    if (cookie.name === 'mk_sid' && cookie.domain?.replace(/^\./, '') === new URL(origin).hostname) reminders.sessionChanged();
+    if (cookie.name === 'mk_sid' && cookie.domain?.replace(/^\./, '') === new URL(origin).hostname) {
+      reminders.sessionChanged();
+      jdSync?.sessionChanged();
+    }
   });
   powerMonitor.on('resume', () => {
+    void jdSync?.run();
     reminders.poll();
     void schedule?.tick();
   });
@@ -530,6 +555,8 @@ function createWindow(initialUrl) {
     event.preventDefault();
     mainWindow.hide();
   });
+  mainWindow.on('show', () => jdSync?.visible());
+  mainWindow.on('restore', () => jdSync?.visible());
   mainWindow.on('closed', () => { mainWindow = null; });
   mainWindow.loadURL(target.href).catch(() => {});
 }
@@ -547,5 +574,5 @@ ipcMain.on('xm:window', (event, action) => {
 });
 app.on('activate', openMain);
 app.on('window-all-closed', () => { if (!supportsReminders) app.quit(); });
-app.on('before-quit', () => { quitting = true; updater?.pause(); });
+app.on('before-quit', () => { quitting = true; jdSync?.close(); updater?.pause(); });
 app.on('will-quit', () => { clearInterval(updateTimer); reminders?.stop(); });
