@@ -48,6 +48,7 @@ function load(target){
     const get=db.prepare('SELECT value FROM settings WHERE key=?');
     const fetch=k=>JSON.parse(get.get(k)?.value??'null');
     s=fetch('snapshot');
+    ensure(s&&Array.isArray(s.accounts),'NO_SNAPSHOT');
     ensure(s.day===new Date(Date.now()+28800000).toISOString().slice(0,10),'NOT_TODAY');
     hub=fetch('data_hub:sku:'+shopId+':'+s.day+':'+s.day);
     jzt=fetch('jzt_funding_observation');
@@ -62,7 +63,7 @@ function load(target){
     db.exec('COMMIT');
   } finally {db.close();}
   ensure((hub || continuous) && jzt?.identity_verified===true && jzt.source==='jzt' && jzt.day===s.day &&
-    jzt.shop_id===shopId && overview.main_id===jzt.main_id,'SOURCE_BINDING');
+    id(jzt.shop_id)===shopId && overview?.main_id!=null && String(overview.main_id)===String(jzt.main_id),'SOURCE_BINDING');
   ensure(jzt.shop_name===target.name&&String(overview.vendor_id)===target.vendor,'MERCHANT_MISMATCH');
   const b=normalize(shopId,s,hub);
   const directory=jzt.accounts.map(r=>({accountId:id(r.account_id),name:typeof r.name==='string'?r.name.slice(0,256):null,

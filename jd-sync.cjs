@@ -43,6 +43,19 @@ function prefs(folder){
   };
 }
 const errors={
+  401:'登录状态已失效，请重新登录',
+  403:'提交未通过授权检查，请稍后重试',
+  404:'回传服务暂不可用',
+  503:'服务暂不可用，将自动重试',
+  429:'上一份报表处理中，将自动重试',
+  NETWORK:'网络暂时不可用，将自动重试',
+  CANCEL:'读取超时，请刷新工作台后重试',
+  INVALID_PANEL:'请刷新工作台经营概览的账号报表',
+  NO_SNAPSHOT:'请刷新工作台今日账号报表',
+  UNKNOWN_SCOPE:'工作台报表版本需要适配',
+  NO_DATABASE:'请打开京东工作台并刷新店铺',
+  DB_BUSY:'工作台正在写入报表，将自动重试',
+  DEVICE:'本机回传设置无法读取',
   SHOP_NOT_FOUND:'未找到对应店铺，请打开京东工作台',
   NOT_TODAY:'请刷新工作台今日报表',
   SIZE:'报表过大，请联系管理员',
@@ -57,12 +70,13 @@ const errors={
 };
 function createSync({request,settings,confirm,changed,collect=readReport}){
   let job=null,timer,closed=false,target=null,enabled=false,status='',key='';
+  let recheck=false;
   function announce(value){
     status=value;
     changed();
   }
   function clear(){
-    target=null;enabled=false;key='';announce('');
+    target=null;enabled=false;key='';recheck=false;announce('');
   }
   function schedule(delay){
     clearTimeout(timer);
@@ -80,18 +94,36 @@ function createSync({request,settings,confirm,changed,collect=readReport}){
     const signal=ctrl.signal;
     const send=(url,options)=>request(root+url,{cache:'no-store',credentials:'include',redirect:'error',
       ...options,signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])});
-    let retry=true;
+    let retry=true,phase='access',state,config;
+    // Only send bounded status codes for this authorized store. Never log
+    // exceptions, local paths or report contents.
+    async function reportStage(code){
+      if(!enabled||signal.aborted||!state?.device||!config?.parts)return;
+      try{
+        const response=await send('desktop',{headers:{'X-JD-Device':state.device,'X-JD-Stage':code}});
+        await response.body?.cancel();
+      }catch{}
+    }
     try{
-      const state=settings.load();
+      state=settings.load();
       const res=await send('desktop',{headers:state.device?{'X-JD-Device':state.device}:{}});
       if(signal.aborted)return;
-      if([401,403,404].includes(res.status)){clear();retry=false;return;}
+      if([401,403,404].includes(res.status)){
+        const previouslyAssigned=!!target||recheck;
+        clear();
+        retry=res.status!==403||previouslyAssigned;
+        if(previouslyAssigned){
+          recheck=true;
+          announce('等待重新核对登录与店铺权限');
+        }
+        return;
+      }
       if(res.status===409){clear();announce(errors[409]);return;}
       if(!res.ok)throw Error('NETWORK');
-      const config=await res.json();
+      config=await res.json();
       if(signal.aborted)return;
       if(!allowed(config)){clear();return;}
-      target=config;
+      target=config;recheck=false;
       key=JSON.stringify([config.account,config.shop,config.vendor,config.name]);
       if(state.key!==key){
         enabled=false;
@@ -103,19 +135,41 @@ function createSync({request,settings,confirm,changed,collect=readReport}){
       }
       enabled=state.enabled===true;
       if(!enabled){announce('已暂停');retry=false;return;}
+      phase='read';
       announce('核对报表中');
       const bytes=await collect(config,state.device,signal);
       if(signal.aborted)return;
-      const result=await send(config.code+'/send',{method:'POST',body:bytes,
-        headers:{Origin:origin,'Content-Type':'application/octet-stream','X-JD-Pilot':config.shop}});
-      if(signal.aborted)return;
-      if([401,403].includes(result.status)){clear();return;}
-      if(!result.ok)throw Error(String(result.status));
-      const info=await result.json();
+      phase='send';
+      announce('报表已读取，正在上传');
+      let info;
+      if(config.parts===1){
+        if(!bytes.length||bytes.length>2900000)throw Error('SIZE');
+        const size=48*1024,total=Math.ceil(bytes.length/size),batch=randomUUID();
+        for(let index=0;index<total;index++){
+          if(signal.aborted)return;
+          const data=bytes.subarray(index*size,(index+1)*size).toString('base64');
+          const reply=await send(config.code+'/parts',{method:'POST',
+            headers:{Origin:origin,'Content-Type':'application/json','X-JD-Pilot':config.shop,'X-JD-Device':state.device},
+            body:JSON.stringify({batch,index,total,data})});
+          if(!reply.ok)throw Error(String(reply.status));
+          info=await reply.json();
+          if(!info.ok||info.next!==index+1)throw Error('NETWORK');
+        }
+      }else{
+        const result=await send(config.code+'/send',{method:'POST',body:bytes,
+          headers:{Origin:origin,'Content-Type':'application/octet-stream','X-JD-Pilot':config.shop}});
+        if(!result.ok)throw Error(String(result.status));
+        info=await result.json();
+      }
+      if(!Number.isInteger(info?.count)||info.count<1)throw Error('NETWORK');
       if(!signal.aborted&&info.ok)announce('上次成功 '+new Date().toLocaleTimeString('zh-CN',{hour12:false})+' · '+Number(info.count)+' 个账户');
       else if(!signal.aborted)throw Error('NETWORK');
     }catch(e){
-      if(!signal.aborted&&target)announce(errors[e.message]||'暂未同步，稍后自动重试');
+      if(!signal.aborted&&target){
+        const code=Object.hasOwn(errors,e.message)?e.message:phase==='read'?'NO_REPORT':'NETWORK';
+        announce(errors[code]);
+        if(phase!=='access')await reportStage((phase==='read'?'read-':'send-')+code);
+      }
     }finally{
       if(job===ctrl){job=null;if(retry)schedule(interval);}
     }
@@ -139,6 +193,7 @@ function createSync({request,settings,confirm,changed,collect=readReport}){
     menu(){
       if(!status)return [];
       const rows=[{label:'京东回传 · '+(target?target.name+' · ':'')+status,enabled:false}];
+      if(recheck)rows.push({label:'重新核对回传权限',click:()=>void run()});
       if(target)rows.push({label:enabled?'暂停京东回传':'开启京东回传',click:toggle});
       if(enabled)rows.push({label:'立即回传',click:()=>void run()});
       return rows;

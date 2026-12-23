@@ -9,7 +9,10 @@ const root = path.resolve(__dirname, '..');
 const packageFile = path.join(root, 'package.json');
 const packageInfo = JSON.parse(fs.readFileSync(packageFile, 'utf8'));
 packageInfo.version = version;
-const defaultNotes = version === '0.3.1956' ? [
+const defaultNotes = version === '0.3.1957' ? [
+  "Windows 客户端修复京东广告报表上传失败后托盘菜单消失的问题。试点账号可查看同步状态并立即重试。",
+  "已授权店铺的报表改为分段上传，合并校验通过后才更新数据。保留原有授权和暂停设置。"
+] : version === '0.3.1956' ? [
   "Windows 客户端新增京东广告报表自动回传，仅向获授权的试点账号开放。首次开启须在客户端确认店铺和数据范围。",
   "开启后每 5 分钟同步一次，可从系统托盘暂停或立即回传。退出账号或客户端后停止。"
 ] : version === '0.3.1955' ? [

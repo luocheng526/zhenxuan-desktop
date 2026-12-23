@@ -12,7 +12,7 @@ async function prepare(){
   parentPort.postMessage({bytes});
 }
 prepare().catch(e=>{
-  const code=e.reason||e.message;
-  const allowed=['NOT_TODAY','SIZE','SHOP_NOT_FOUND','MERCHANT_MISMATCH','MULTIPLE_MATCHES','SOURCE_BINDING'];
+  const code=e.code==='ENOENT'?'NO_DATABASE':(e.errcode===5||e.errcode===6)?'DB_BUSY':e.reason||e.message;
+  const allowed=['NO_DATABASE','DB_BUSY','NO_SNAPSHOT','INVALID_PANEL','UNKNOWN_SCOPE','NOT_TODAY','SIZE','SHOP_NOT_FOUND','MERCHANT_MISMATCH','MULTIPLE_MATCHES','SOURCE_BINDING'];
   parentPort.postMessage({error:allowed.includes(code)?code:'NO_REPORT'});
 });
