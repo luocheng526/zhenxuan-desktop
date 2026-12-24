@@ -51,7 +51,7 @@ function rendererSource(themes) {
     .replace('__XD_THEME_IMAGES__', () => JSON.stringify(themes.images));
   const desktop = read('desktop.js').replace('__XM_APP_ICON__', () => JSON.stringify(logo));
   return [read('theme-preferences.js'), engine, read('theme-center.js'), desktop,
-    ...['appearance-scene.js', 'layout.js', 'update-entry.js', 'theme-effects.js']
+    ...['appearance-scene.js', 'layout.js', 'update-entry.js', 'theme-effects.js', 'greeting.js']
       .map(read)].join('\n');
 }
 
@@ -71,7 +71,7 @@ function desktopWorkspaceAssets() {
     return 'html.xm-native[data-xd-appearance="' + theme + '"] { ' + declarations.join(' ') + ' }';
   });
   const themes = themeAssets();
-  const personal = ['themes/components.css', 'themes/effects.css', 'themes/center.css'];
+  const personal = ['themes/components.css', 'themes/effects.css', 'themes/center.css', 'greeting.css'];
   const base = [...cssFiles, ...personal].map(file => fs.readFileSync(path.join(__dirname, 'renderer', file), 'utf8'));
   workspaceAssets = {
     css: [...base, ...mascotStyles, ...themes.css].join('\n'),
