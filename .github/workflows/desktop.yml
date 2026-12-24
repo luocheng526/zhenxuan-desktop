@@ -18,11 +18,11 @@ on:
 permissions: {}
 jobs:
   build:
-    if: github.repository == 'luocheng526/zhenxuan-desktop' && github.ref == 'refs/heads/main' && github.actor == 'luocheng526'
+    if: github.repository == 'luocheng526/zhenxuan-desktop' && github.ref == 'refs/heads/codex/mac-intel-greetings-1958' && inputs.platform == 'mac' && github.actor == 'luocheng526'
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(inputs.platform == 'mac' && '["macos-15"]' || inputs.platform == 'win' && '["windows-2022"]' || '["windows-2022","macos-15"]') }}
+        os: ${{ fromJSON(inputs.platform == 'mac' && '["macos-15-intel"]' || inputs.platform == 'win' && '["windows-2022"]' || '["windows-2022","macos-15"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     permissions:
